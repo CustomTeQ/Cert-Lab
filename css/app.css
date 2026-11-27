@@ -730,3 +730,36 @@ pre.code { margin: 0; background: var(--mono-bg); color: var(--mono-fg); padding
 .topo .ifl { paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
 .item-row.active { background: var(--fill); font-weight: 600; border-radius: 8px; }
 .hl { color: var(--accent); }
+
+/* Exam coverage views */
+.cov-list { display: flex; flex-direction: column; }
+.cov-row { display: grid; grid-template-columns: minmax(220px, 1.1fr) minmax(0, 2fr); gap: 10px 22px; align-items: center; padding: 14px 8px; margin: 0 -8px; border-radius: var(--r); color: var(--fg); transition: background-color 0.15s; }
+.cov-row + .cov-row { border-top: 0.5px solid var(--line); }
+.cov-row:hover { background: var(--fill); text-decoration: none; }
+.cov-title { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.cov-title .row-chev { margin-left: auto; }
+.cov-measures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 18px; }
+.cov-measure { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.cov-objs { display: flex; flex-direction: column; }
+.cov-obj { border-top: 0.5px solid var(--line); }
+.cov-obj:first-child { border-top: 0; }
+.cov-sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; padding: 10px 0; cursor: pointer; list-style: none; }
+.cov-sum::-webkit-details-marker { display: none; }
+.cov-obj.legacy .cov-sum { cursor: default; }
+.cov-sum .oid { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 3.6em; color: var(--fg); }
+.cov-sum .lbl { flex: 1 1 260px; min-width: 0; color: var(--fg); }
+.cov-sum .verb { color: var(--fg-muted); font-size: var(--t-foot); text-transform: lowercase; }
+.cov-sum .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.cov-body { display: flex; flex-direction: column; gap: 6px; padding: 0 0 12px 0; font-size: var(--t-sub); }
+.cov-line { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 8px; }
+.cov-line .k { color: var(--fg-muted); font-size: var(--t-foot); padding-top: 1px; }
+.cov-subs { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; padding-left: 12px; border-left: 2px solid var(--fill-2); }
+.cov-sub .cov-sum { padding: 6px 0; cursor: default; }
+.cov-sub .cov-line { padding-bottom: 4px; }
+details.cov-obj[open] > .cov-sum .lbl { font-weight: 600; }
+@media (max-width: 760px) {
+  .cov-row { grid-template-columns: minmax(0, 1fr); }
+  .cov-measures { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .cov-line { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .cov-sum .oid { min-width: 0; }
+}

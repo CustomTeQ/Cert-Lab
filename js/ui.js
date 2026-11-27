@@ -16,6 +16,7 @@
     { id: "practice", label: "Practice", short: "Practice", tile: "orange", icon: "check" },
     { id: "progress", label: "Progress and rank", short: "Progress", tile: "purple", icon: "trophy" },
     { id: "roadmap", label: "Roadmap and career", short: "Roadmap", tile: "blue", icon: "compass" },
+    { id: "coverage", label: "Exam coverage", short: "Coverage", tile: "teal", icon: "target" },
     { id: "planner", label: "Study planner", short: "Planner", tile: "green", icon: "calendar" },
     { id: "december", label: "December lab calendar", short: "December", tile: "red", icon: "gift" },
     { id: "sandbox", label: "Free console", short: "Console", tile: "gray", icon: "grid" },

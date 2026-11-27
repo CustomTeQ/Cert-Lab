@@ -2,7 +2,6 @@ name: Check and deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -23,6 +22,9 @@ jobs:
           node-version: 24
       - name: Run every lesson, lab and data check
         run: sh tools/run-all.sh
+      - name: Write content counts and blueprint coverage to the run summary
+        if: always()
+        run: node tools/audit.js . --summary >> "$GITHUB_STEP_SUMMARY"
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

@@ -46,7 +46,9 @@ with sync_playwright() as p:
             base = ["home", "paths", "labs", "guides", "review", "review-ccna", "exam", "practice", "sprint", "progress", "roadmap", "planner", "december", "december-0", "backup", "sandbox", "cert-secplus", "cert-encor", "certificate-ccna"]
             for pid in pg.evaluate("CL.data.paths.map(p => p.id)"):
                 base += [f"path-{pid}", f"path-{pid}-labs", f"path-{pid}-cards", f"path-{pid}-exam"]
-            base += ["path-az802-atlas", "tool-servermanager", "tour-aduc", "tour-dns"]
+            base += ["path-az802-atlas", "tool-servermanager", "tour-aduc", "tour-dns", "coverage"]
+            base += ["coverage-" + x for x in pg.evaluate("Object.keys(CL.data.blueprints || {})")]
+            base += ["cert-" + x for x in pg.evaluate("CL.data.catalog.map(c => c.id)")]
             base += ["lesson-" + x for x in pg.evaluate("Object.keys(CL.index().lessons)")]
             base += ["lab-" + x for x in pg.evaluate("CL.data.labs.map(l => l.id)")]
             rts = base

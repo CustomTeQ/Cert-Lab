@@ -18,6 +18,7 @@ No accounts, no server, no build step: it is plain HTML, CSS and JavaScript.
 Plus:
 
 - 🗂️ **15 more certification tracks** (Security+, CCNP ENCOR, A+, Azure, AWS, ITIL and others) with exam facts, domains, a study plan and practice questions
+- 🎯 **Exam coverage**: every official objective of all 19 blueprints, mapped to the lessons, labs and questions that cover it, with the gaps named
 - 🧭 **Console atlas** inside the AZ-802 path: where each task lives in Server Manager, ADUC, DNS, DHCP, Group Policy Management and more
 - 🎁 **December lab calendar**: 25 daily challenges
 - 🏆 **Progress and rank**: points, levels, streaks and badges, stored in your browser
@@ -70,14 +71,18 @@ The workflow in `.github/workflows/pages.yml` runs every check first, then publi
 | `js/win.js`, `js/linux.js` | The Windows and Linux engines |
 | `js/term.js` | The terminal: history, Tab completion, device switching, editor |
 | `js/ui.js`, `js/app.js`, `js/views-*.js` | Navigation, pages and routes |
+| `js/coverage.js` | Builds the coverage matrix from the blueprints, the coverage map and the obj tags (no page code, so the tools use it too) |
 | `data/` | The catalog, learning paths, labs, questions, guides, atlas and challenges |
+| `data/blueprints.js` | Official objectives for all 19 exams: number, domain, the vendor's verb, a short label and the source link |
+| `data/coverage.js` | Which lessons, Try it exercises and labs teach each objective, plus the reason for every gap |
 | `tools/` | Command-line checks and a browser smoke test |
 
 ### Adding content
 
 - **Lesson:** add it to a path file in `data/` with a title, minutes, exam domain, a markdown body (write inline code as `{{code}}` and code blocks between `~~~` lines), optional Try it exercises and a short quiz.
 - **Lab:** add it to a `labs-*.js` file with a scenario, a `build` function that creates the devices, and tasks whose `check` functions read the device state. Then add a plan to `tools/plans_*.js`.
-- **Question:** `CL.addQuestions([...])` with four choices, the answer index and an explanation.
+- **Question:** `CL.addQuestions([...])` with four choices, the answer index, an explanation and `obj`, the blueprint objective it tests (for example `obj: "3.3a"`).
+- **Coverage:** when a lesson, Try it or lab teaches an objective, list it under that objective in `data/coverage.js`. The Exam coverage page and `tools/audit.js` update by themselves.
 
 ---
 
@@ -91,7 +96,7 @@ sh tools/run-all.sh
 
 | Check | Proves |
 | --- | --- |
-| `validate.js` | Every lesson, lab, card and question points at a real domain and lab; no broken markers |
+| `validate.js` | Every lesson, lab, card and question points at a real domain and lab; every question has an objective from its blueprint in the right domain; every coverage entry resolves; no broken markers |
 | `initcheck.js` | No lab task or exercise is complete before the learner starts |
 | `trycheck.js` | Every Try it exercise passes when its published answer is typed |
 | `labcheck.js` | Every lab passes when its plan is typed, task by task |
@@ -99,9 +104,11 @@ sh tools/run-all.sh
 
 `tools/smoke.py` opens every page in headless Chrome with Playwright and reports console errors (it expects a local server on port 8765).
 
+`tools/audit.js` counts everything and prints blueprint coverage per track; `--summary` writes the same as Markdown for the Actions run summary.
+
 ---
 
 ## 📝 Notes
 
-- Exam facts (domains, weights, versions, dates) were checked on November 27, 2026. Each track links to its official page; confirm details there before booking an exam.
+- Exam facts (domains, weights, versions, dates) and every objective list were checked against vendor sources on November 27, 2026. Each track links to its official page and objectives document; confirm details there before booking an exam.
 - All lessons, labs and questions are original. This project is not affiliated with Cisco, CompTIA, Microsoft or any other vendor. Product names belong to their owners.

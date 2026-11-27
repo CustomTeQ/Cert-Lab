@@ -2,6 +2,7 @@
 window.CL.data.questions = [
 {
 "id": "ap01",
+"obj": "C1-2.2",
 "cert": "aplus",
 "domain": "Core 1: Networking",
 "q": "A classroom projector connects to the teacher PC over the school Wi-Fi and drops every few minutes. Thirty student laptops in the same room are fine. What should you check first?",
@@ -16,8 +17,9 @@ window.CL.data.questions = [
 },
 {
 "id": "ap02",
+"obj": "C1-5.1",
 "cert": "aplus",
-"domain": "Core 1: Hardware",
+"domain": "Core 1: Hardware and network troubleshooting",
 "q": "A lab PC powers on, fans spin, but there is no display and it beeps repeatedly. Most likely cause?",
 "c": [
 "Failed power supply",
@@ -30,6 +32,7 @@ window.CL.data.questions = [
 },
 {
 "id": "ap03",
+"obj": "C2-1.4",
 "cert": "aplus",
 "domain": "Core 2: Operating systems",
 "q": "You need to see which startup programs slow down a staff laptop running Windows 11. Which tool shows startup impact?",
@@ -44,6 +47,7 @@ window.CL.data.questions = [
 },
 {
 "id": "ap04",
+"obj": "C2-2.5",
 "cert": "aplus",
 "domain": "Core 2: Security",
 "q": "A teacher reports a pop-up saying their PC is infected and to call a phone number. What is the correct first step from the CompTIA malware removal process?",
@@ -58,6 +62,7 @@ window.CL.data.questions = [
 },
 {
 "id": "ap05",
+"obj": "C2-4.2",
 "cert": "aplus",
 "domain": "Core 2: Operational procedures",
 "q": "Before re-imaging a shared office PC during the school day, what should you do per change-management best practice?",
@@ -72,6 +77,7 @@ window.CL.data.questions = [
 },
 {
 "id": "ap06",
+"obj": "C2-1.5",
 "cert": "aplus",
 "domain": "Core 2: Operating systems",
 "q": "Which command shows the current IP address, default gateway and DNS servers on a Windows PC in one output?",
@@ -86,6 +92,7 @@ window.CL.data.questions = [
 },
 {
 "id": "ap07",
+"obj": "C1-5.6",
 "cert": "aplus",
 "domain": "Core 1: Hardware and network troubleshooting",
 "q": "A network printer prints a test page from its panel but jobs from PCs never arrive. Which is the most useful next check?",
@@ -100,6 +107,7 @@ window.CL.data.questions = [
 },
 {
 "id": "ap08",
+"obj": "C2-2.2",
 "cert": "aplus",
 "domain": "Core 2: Security",
 "q": "Which Windows feature should be enabled on staff laptops that leave the building so a lost device does not expose student data?",
@@ -114,6 +122,7 @@ window.CL.data.questions = [
 },
 {
 "id": "np01",
+"obj": "1.7b",
 "cert": "netplus",
 "domain": "Networking concepts",
 "q": "How many usable host addresses are in 10.20.4.0/23?",
@@ -128,8 +137,9 @@ window.CL.data.questions = [
 },
 {
 "id": "np02",
+"obj": "5.2c",
 "cert": "netplus",
-"domain": "Network implementation",
+"domain": "Network troubleshooting",
 "q": "Phones and APs in a new wing power on intermittently. The switch is PoE. Most likely issue?",
 "c": [
 "Wrong VLAN on the ports",
@@ -142,6 +152,7 @@ window.CL.data.questions = [
 },
 {
 "id": "np03",
+"obj": "3.4a",
 "cert": "netplus",
 "domain": "Network operations",
 "q": "A student VLAN gets addresses but cannot reach the internet, while the staff VLAN works. Devices show a gateway of 0.0.0.0. What is wrong?",
@@ -156,6 +167,7 @@ window.CL.data.questions = [
 },
 {
 "id": "np04",
+"obj": "4.3b",
 "cert": "netplus",
 "domain": "Network security",
 "q": "Which control stops a student from plugging a personal switch into a classroom jack and flooding the network?",
@@ -170,6 +182,7 @@ window.CL.data.questions = [
 },
 {
 "id": "np05",
+"obj": "5.2b",
 "cert": "netplus",
 "domain": "Network troubleshooting",
 "q": "Users in one room have slow, erratic connections. The switch port shows thousands of CRC errors. Likely cause?",
@@ -184,6 +197,7 @@ window.CL.data.questions = [
 },
 {
 "id": "np06",
+"obj": "1.4a",
 "cert": "netplus",
 "domain": "Networking concepts",
 "q": "Which protocol and port does a secure LDAP bind to a domain controller use?",
@@ -198,8 +212,9 @@ window.CL.data.questions = [
 },
 {
 "id": "np07",
+"obj": "1.5c",
 "cert": "netplus",
-"domain": "Network implementation",
+"domain": "Networking concepts",
 "q": "Two buildings are connected with a 300 m fiber run between switches. Which transceiver type is appropriate?",
 "c": [
 "10GBASE-T copper",
@@ -212,6 +227,7 @@ window.CL.data.questions = [
 },
 {
 "id": "sp01",
+"obj": "4.7",
 "cert": "secplus",
 "domain": "Security operations",
 "q": "A staff member clicked a link and entered their district password on a fake Google sign-in. Which immediate action most reduces risk?",
@@ -226,6 +242,7 @@ window.CL.data.questions = [
 },
 {
 "id": "sp02",
+"obj": "2.3",
 "cert": "secplus",
 "domain": "Threats, vulnerabilities, and attacks",
 "q": "Which attack does enabling MFA with number matching specifically mitigate?",
@@ -240,6 +257,7 @@ window.CL.data.questions = [
 },
 {
 "id": "sp03",
+"obj": "3.2",
 "cert": "secplus",
 "domain": "Security architecture",
 "q": "Student Chromebooks, staff laptops and HVAC controllers share a building. Which design best limits lateral movement?",
@@ -254,8 +272,9 @@ window.CL.data.questions = [
 },
 {
 "id": "sp04",
+"obj": "4.5",
 "cert": "secplus",
-"domain": "General security concepts",
+"domain": "Security operations",
 "q": "Which concept is violated when a former contractor's account can still open the SIS six months after they left?",
 "c": [
 "Availability",
@@ -268,6 +287,7 @@ window.CL.data.questions = [
 },
 {
 "id": "sp05",
+"obj": "5.1",
 "cert": "secplus",
 "domain": "Security program management and oversight",
 "q": "Which document tells staff what they may and may not do on district devices and networks?",
@@ -282,6 +302,7 @@ window.CL.data.questions = [
 },
 {
 "id": "sp06",
+"obj": "4.8",
 "cert": "secplus",
 "domain": "Security operations",
 "q": "Which log source would show a user repeatedly failing to log on to a domain-joined PC?",
@@ -296,6 +317,7 @@ window.CL.data.questions = [
 },
 {
 "id": "sv01",
+"obj": "1.2",
 "cert": "serverplus",
 "domain": "Server hardware installation and management",
 "q": "A site file server has four 4 TB drives. You want to survive two simultaneous drive failures. Which RAID level?",
@@ -310,6 +332,7 @@ window.CL.data.questions = [
 },
 {
 "id": "sv02",
+"obj": "3.7",
 "cert": "serverplus",
 "domain": "Security and disaster recovery",
 "q": "Which backup strategy follows the 3-2-1 rule?",
@@ -324,6 +347,7 @@ window.CL.data.questions = [
 },
 {
 "id": "sv03",
+"obj": "4.3",
 "cert": "serverplus",
 "domain": "Troubleshooting",
 "q": "A Hyper-V host shows high disk latency and every VM is slow. Which is the best first diagnostic?",
@@ -338,6 +362,7 @@ window.CL.data.questions = [
 },
 {
 "id": "sv04",
+"obj": "2.3",
 "cert": "serverplus",
 "domain": "Server administration",
 "q": "Which Windows Server feature lets you manage several servers from a browser without logging into each one?",
@@ -352,6 +377,7 @@ window.CL.data.questions = [
 },
 {
 "id": "ci01",
+"obj": "1.3",
 "cert": "ccst-it",
 "domain": "IT support job tasks and responsibilities",
 "q": "A teacher's ticket says 'computer broken'. What should you do first?",
@@ -366,8 +392,9 @@ window.CL.data.questions = [
 },
 {
 "id": "ci02",
+"obj": "4.1",
 "cert": "ccst-it",
-"domain": "Windows OS and applications",
+"domain": "Operating system and application issues",
 "q": "A student profile on a shared Windows PC is corrupted. Which approach fixes it with minimal impact to other users?",
 "c": [
 "Reinstall Windows",
@@ -380,8 +407,9 @@ window.CL.data.questions = [
 },
 {
 "id": "ci03",
+"obj": "3.3",
 "cert": "ccst-it",
-"domain": "Connectivity and networking",
+"domain": "Connectivity and resource access issues",
 "q": "A laptop shows 'No internet, secured' on the school Wi-Fi. ipconfig shows 169.254.x.x. What does that mean?",
 "c": [
 "The laptop is on the correct subnet",
@@ -394,8 +422,9 @@ window.CL.data.questions = [
 },
 {
 "id": "ci04",
+"obj": "5.3",
 "cert": "ccst-it",
-"domain": "Security",
+"domain": "Common threats and preventions",
 "q": "Which practice best protects a shared front-office PC from unauthorized access during the day?",
 "c": [
 "Leaving it logged in for convenience",
@@ -408,6 +437,7 @@ window.CL.data.questions = [
 },
 {
 "id": "cn01",
+"obj": "2.1",
 "cert": "ccst-net",
 "domain": "Addressing and subnet formats",
 "q": "Which address is a private IPv4 address?",
@@ -422,6 +452,7 @@ window.CL.data.questions = [
 },
 {
 "id": "cn02",
+"obj": "5.3",
 "cert": "ccst-net",
 "domain": "Diagnosing problems",
 "q": "ping 8.8.8.8 works but ping google.com fails. What is broken?",
@@ -436,6 +467,7 @@ window.CL.data.questions = [
 },
 {
 "id": "cn03",
+"obj": "4.5",
 "cert": "ccst-net",
 "domain": "Infrastructure",
 "q": "Which device makes forwarding decisions based on MAC addresses?",
@@ -450,6 +482,7 @@ window.CL.data.questions = [
 },
 {
 "id": "cn04",
+"obj": "3.1",
 "cert": "ccst-net",
 "domain": "Endpoints and media types",
 "q": "What is the maximum recommended length of a Cat6 copper run for 1 Gb Ethernet?",
@@ -464,8 +497,9 @@ window.CL.data.questions = [
 },
 {
 "id": "cc01",
+"obj": "1.7",
 "cert": "ccna",
-"domain": "Switching and network access",
+"domain": "Network infrastructure and connectivity",
 "q": "Student PCs on VLAN 20 in Building B can't reach the DHCP server in the data center on VLAN 10. The access switch is fine. What is most likely missing on the Building B router interface?",
 "c": [
 "An ACL permitting ICMP",
@@ -478,6 +512,7 @@ window.CL.data.questions = [
 },
 {
 "id": "cc02",
+"obj": "3.3a",
 "cert": "ccna",
 "domain": "IP routing",
 "q": "Which OSPF state indicates two routers have fully exchanged their databases?",
@@ -492,6 +527,7 @@ window.CL.data.questions = [
 },
 {
 "id": "cc03",
+"obj": "2.1b",
 "cert": "ccna",
 "domain": "Switching and network access",
 "q": "A trunk between two switches carries VLANs 10, 20 and 30 but devices in VLAN 30 cannot talk across it. What should you check?",
@@ -506,6 +542,7 @@ window.CL.data.questions = [
 },
 {
 "id": "cc04",
+"obj": "4.7a",
 "cert": "ccna",
 "domain": "Network services and security",
 "q": "Which command sequence enables DHCP snooping protection on VLAN 20 and trusts the uplink?",
@@ -520,6 +557,7 @@ window.CL.data.questions = [
 },
 {
 "id": "cc05",
+"obj": "1.3",
 "cert": "ccna",
 "domain": "Network infrastructure and connectivity",
 "q": "What is the network address and broadcast for host 192.168.37.77/26?",
@@ -534,6 +572,7 @@ window.CL.data.questions = [
 },
 {
 "id": "cc06",
+"obj": "L4.2",
 "cert": "ccna",
 "domain": "Network services and security",
 "q": "Which protocol keeps switch and router clocks aligned so logs across buildings can be correlated?",
@@ -548,6 +587,7 @@ window.CL.data.questions = [
 },
 {
 "id": "cc07",
+"obj": "5.3",
 "cert": "ccna",
 "domain": "AI, and network operations and management",
 "q": "In CCNA terms, what distinguishes a controller-based (SDN) network from a traditional one?",
@@ -562,6 +602,7 @@ window.CL.data.questions = [
 },
 {
 "id": "cl01",
+"obj": "2.1",
 "cert": "clf",
 "domain": "Security and compliance",
 "q": "Under the AWS shared responsibility model, who patches the operating system of an EC2 instance?",
@@ -576,6 +617,7 @@ window.CL.data.questions = [
 },
 {
 "id": "cl02",
+"obj": "3.6",
 "cert": "clf",
 "domain": "Cloud technology and services",
 "q": "The district wants to store nightly SIS exports cheaply and keep them for seven years with rare access. Which storage class fits?",
@@ -590,8 +632,9 @@ window.CL.data.questions = [
 },
 {
 "id": "cl03",
+"obj": "3.2",
 "cert": "clf",
-"domain": "Cloud concepts",
+"domain": "Cloud technology and services",
 "q": "What is the main benefit of deploying across multiple Availability Zones?",
 "c": [
 "Lower data transfer cost",
@@ -604,6 +647,7 @@ window.CL.data.questions = [
 },
 {
 "id": "cl04",
+"obj": "4.2",
 "cert": "clf",
 "domain": "Billing, pricing and support",
 "q": "Which AWS tool lets you set a monthly spend threshold and get alerted when forecasted costs exceed it?",
@@ -618,6 +662,7 @@ window.CL.data.questions = [
 },
 {
 "id": "cl05",
+"obj": "2.2",
 "cert": "clf",
 "domain": "Security and compliance",
 "q": "Which service provides a single place to find AWS compliance reports such as SOC 2 and FERPA-related documentation?",
@@ -632,6 +677,7 @@ window.CL.data.questions = [
 },
 {
 "id": "sa01",
+"obj": "2.2",
 "cert": "saa",
 "domain": "Design resilient architectures",
 "q": "A district web app runs on EC2 behind an ALB in one AZ. Users see outages during maintenance. Cheapest change for resilience?",
@@ -646,6 +692,7 @@ window.CL.data.questions = [
 },
 {
 "id": "sa02",
+"obj": "1.1",
 "cert": "saa",
 "domain": "Design secure architectures",
 "q": "An application on EC2 needs to read from an S3 bucket. Most secure way to grant access?",
@@ -660,6 +707,7 @@ window.CL.data.questions = [
 },
 {
 "id": "sa03",
+"obj": "4.2",
 "cert": "saa",
 "domain": "Design cost-optimized architectures",
 "q": "Which purchasing option fits a batch job that can be interrupted and rerun overnight?",
@@ -674,6 +722,7 @@ window.CL.data.questions = [
 },
 {
 "id": "sa04",
+"obj": "3.3",
 "cert": "saa",
 "domain": "Design high-performing architectures",
 "q": "A relational database is read-heavy during the school day. Which option scales reads without changing the write path?",
@@ -688,6 +737,7 @@ window.CL.data.questions = [
 },
 {
 "id": "sa05",
+"obj": "1.2",
 "cert": "saa",
 "domain": "Design secure architectures",
 "q": "Which VPC component lets private-subnet instances download OS updates without accepting inbound internet connections?",
@@ -702,6 +752,7 @@ window.CL.data.questions = [
 },
 {
 "id": "so01",
+"obj": "3.2",
 "cert": "soa",
 "domain": "Deployment, provisioning and automation",
 "q": "You must patch 40 Windows EC2 instances on a schedule with reporting. Which service?",
@@ -716,6 +767,7 @@ window.CL.data.questions = [
 },
 {
 "id": "so02",
+"obj": "1.1",
 "cert": "soa",
 "domain": "Monitoring, logging, analysis, remediation and performance",
 "q": "Which combination alerts you when an instance's CPU stays above 90% for 10 minutes?",
@@ -730,6 +782,7 @@ window.CL.data.questions = [
 },
 {
 "id": "so03",
+"obj": "2.3",
 "cert": "soa",
 "domain": "Reliability and business continuity",
 "q": "Which service centrally schedules and retains EBS, RDS and EFS backups with a single policy?",
@@ -744,6 +797,7 @@ window.CL.data.questions = [
 },
 {
 "id": "so04",
+"obj": "4.1",
 "cert": "soa",
 "domain": "Security and compliance",
 "q": "An admin's access key was committed to a public GitHub repo. What should happen first?",
@@ -758,6 +812,7 @@ window.CL.data.questions = [
 },
 {
 "id": "so05",
+"obj": "5.3",
 "cert": "soa",
 "domain": "Networking and content delivery",
 "q": "An EC2 instance in a private subnet cannot reach an S3 bucket even though the NAT gateway works for other traffic. Cheapest fix that also avoids NAT charges?",
@@ -772,6 +827,7 @@ window.CL.data.questions = [
 },
 {
 "id": "md01",
+"obj": "2.1d",
 "cert": "md-102",
 "domain": "Manage and maintain devices",
 "q": "You receive 500 new Windows 11 laptops and want students to get a configured, Entra-joined device at first sign-in without imaging. Which approach is current Microsoft guidance?",
@@ -786,6 +842,7 @@ window.CL.data.questions = [
 },
 {
 "id": "md02",
+"obj": "1.3e",
 "cert": "md-102",
 "domain": "Prepare infrastructure for devices",
 "q": "Staff laptops should not open Outlook unless they are compliant (encrypted, Defender on). Which two features together enforce this?",
@@ -800,8 +857,9 @@ window.CL.data.questions = [
 },
 {
 "id": "md03",
+"obj": "3.2b",
 "cert": "md-102",
-"domain": "Manage and maintain devices",
+"domain": "Protect devices",
 "q": "You need to delay feature updates for staff devices by 60 days but let a pilot group receive them immediately. Which Intune object controls this?",
 "c": [
 "Compliance policy",
@@ -814,6 +872,7 @@ window.CL.data.questions = [
 },
 {
 "id": "md04",
+"obj": "4.1a",
 "cert": "md-102",
 "domain": "Manage and secure applications",
 "q": "You must deploy a vendor's .exe installer silently to lab PCs through Intune. What must you do?",
@@ -828,6 +887,7 @@ window.CL.data.questions = [
 },
 {
 "id": "md05",
+"obj": "2.2a",
 "cert": "md-102",
 "domain": "Manage and maintain devices",
 "q": "Which Intune feature lets you deploy a Group Policy-style setting that has no dedicated template, by searching the full list of CSP settings?",
@@ -842,6 +902,7 @@ window.CL.data.questions = [
 },
 {
 "id": "md06",
+"obj": "2.1f",
 "cert": "md-102",
 "domain": "Manage and maintain devices",
 "q": "Devices on Windows 11 23H2 Enterprise and Education stop receiving security updates on November 10, 2026. What is the smallest-footprint way to move 24H2 devices to 26H2?",
@@ -856,6 +917,7 @@ window.CL.data.questions = [
 },
 {
 "id": "md07",
+"obj": "1.1a",
 "cert": "md-102",
 "domain": "Prepare infrastructure for devices",
 "q": "A school still has on-prem Active Directory and also uses Intune. Which join type lets devices use both domain Group Policy and Intune?",
@@ -870,6 +932,7 @@ window.CL.data.questions = [
 },
 {
 "id": "az01",
+"obj": "1.2b",
 "cert": "az-802",
 "domain": "Deploy and manage AD DS",
 "q": "A new elementary school opens. Users there complain of slow logons and authentication to a DC across the WAN. What AD feature fixes this with no new domain?",
@@ -884,6 +947,7 @@ window.CL.data.questions = [
 },
 {
 "id": "az02",
+"obj": "1.4a",
 "cert": "az-802",
 "domain": "Deploy and manage AD DS",
 "q": "A GPO linked to the Students OU is not applying to lab PCs. 'gpresult /r' shows it filtered out. The lab PCs are in a sub-OU and the GPO is set to apply to Authenticated Users. Most likely cause?",
@@ -898,6 +962,7 @@ window.CL.data.questions = [
 },
 {
 "id": "az03",
+"obj": "4.1b",
 "cert": "az-802",
 "domain": "Implement and manage an on-premises and hybrid networking infrastructure",
 "q": "Clients in a building intermittently fail to join the domain with 'domain could not be contacted'. nslookup for _ldap._tcp.dc._msdcs.yourdomain fails. What is wrong?",
@@ -912,8 +977,9 @@ window.CL.data.questions = [
 },
 {
 "id": "az04",
+"obj": "6.2f",
 "cert": "az-802",
-"domain": "Deploy and manage AD DS",
+"domain": "Secure Windows Server infrastructure",
 "q": "You want a technician to be able to join computers to the domain and reset student passwords, but nothing else. Best practice?",
 "c": [
 "Make them Domain Admins",
@@ -926,6 +992,7 @@ window.CL.data.questions = [
 },
 {
 "id": "az05",
+"obj": "6.1g",
 "cert": "az-802",
 "domain": "Secure Windows Server infrastructure",
 "q": "Which built-in protection prevents an attacker who steals one local admin password from using it on every PC in a school?",
@@ -940,6 +1007,7 @@ window.CL.data.questions = [
 },
 {
 "id": "az06",
+"obj": "1.3",
 "cert": "az-802",
 "domain": "Deploy and manage AD DS",
 "q": "Which PowerShell command joins a computer to the domain and places it in a specific OU in one step?",
@@ -954,6 +1022,7 @@ window.CL.data.questions = [
 },
 {
 "id": "az07",
+"obj": "6.2g",
 "cert": "az-802",
 "domain": "Secure Windows Server infrastructure",
 "q": "Microsoft's NTLM roadmap for Windows Server 2025 and Windows 11 24H2 and later is in which phase as of late 2026?",
@@ -968,6 +1037,7 @@ window.CL.data.questions = [
 },
 {
 "id": "az08",
+"obj": "5.2c",
 "cert": "az-802",
 "domain": "Manage storage and file services",
 "q": "Teachers at three schools need one \\\\school\\shares path that resolves to a local file server in their building. Which feature?",
@@ -982,6 +1052,7 @@ window.CL.data.questions = [
 },
 {
 "id": "a901",
+"obj": "1.3",
 "cert": "az-900",
 "domain": "Cloud concepts",
 "q": "Which cloud model describes running Intune and Entra ID, where Microsoft manages the platform and you manage configuration?",
@@ -996,8 +1067,9 @@ window.CL.data.questions = [
 },
 {
 "id": "a902",
+"obj": "2.1",
 "cert": "az-900",
-"domain": "Azure management and governance",
+"domain": "Azure architecture and services",
 "q": "Which Azure feature groups resources so you can delete or apply RBAC to them together?",
 "c": [
 "Availability set",
@@ -1010,6 +1082,7 @@ window.CL.data.questions = [
 },
 {
 "id": "a903",
+"obj": "2.3",
 "cert": "az-900",
 "domain": "Azure architecture and services",
 "q": "Which service provides durable file shares accessible over SMB from on-prem Windows servers?",
@@ -1024,6 +1097,7 @@ window.CL.data.questions = [
 },
 {
 "id": "a904",
+"obj": "3.1",
 "cert": "az-900",
 "domain": "Azure management and governance",
 "q": "Which tool estimates monthly cost before you deploy anything?",
@@ -1038,6 +1112,7 @@ window.CL.data.questions = [
 },
 {
 "id": "sc01",
+"obj": "2.3",
 "cert": "sc-900",
 "domain": "Microsoft Entra capabilities",
 "q": "Which Entra feature blocks sign-ins from outside the United States for staff accounts?",
@@ -1052,6 +1127,7 @@ window.CL.data.questions = [
 },
 {
 "id": "sc02",
+"obj": "1.1",
 "cert": "sc-900",
 "domain": "Security, compliance and identity concepts",
 "q": "Which principle says 'verify explicitly, use least privilege, assume breach'?",
@@ -1066,6 +1142,7 @@ window.CL.data.questions = [
 },
 {
 "id": "sc03",
+"obj": "4.3",
 "cert": "sc-900",
 "domain": "Microsoft compliance solutions",
 "q": "Which Microsoft solution classifies and protects documents containing student records with sensitivity labels?",
@@ -1080,6 +1157,7 @@ window.CL.data.questions = [
 },
 {
 "id": "sc04",
+"obj": "3.4",
 "cert": "sc-900",
 "domain": "Microsoft security solutions",
 "q": "Which product collects security signals across the tenant and lets analysts hunt across devices, identities and email in one portal?",
@@ -1094,6 +1172,7 @@ window.CL.data.questions = [
 },
 {
 "id": "a104a",
+"obj": "1.2",
 "cert": "az-104",
 "domain": "Manage Azure identities and governance",
 "q": "You need to let a vendor manage only the VMs in one resource group. Which role and scope?",
@@ -1108,6 +1187,7 @@ window.CL.data.questions = [
 },
 {
 "id": "a104b",
+"obj": "4.2",
 "cert": "az-104",
 "domain": "Implement and manage virtual networking",
 "q": "Which object filters traffic to a subnet by source, destination, port and protocol?",
@@ -1122,6 +1202,7 @@ window.CL.data.questions = [
 },
 {
 "id": "a104c",
+"obj": "5.2",
 "cert": "az-104",
 "domain": "Monitor and maintain resources",
 "q": "Which service backs up Azure VMs and on-prem Windows servers with a retention policy and soft delete?",
@@ -1136,6 +1217,7 @@ window.CL.data.questions = [
 },
 {
 "id": "a104d",
+"obj": "3.2",
 "cert": "az-104",
 "domain": "Deploy and manage compute",
 "q": "A VM must survive planned host maintenance and unplanned hardware failure within one data center at minimal cost. What do you deploy it into?",
@@ -1150,6 +1232,7 @@ window.CL.data.questions = [
 },
 {
 "id": "s301",
+"obj": "1.4",
 "cert": "sc-300",
 "domain": "Implement and manage user identities",
 "q": "Which lightweight agent syncs on-prem AD users to Entra ID without a dedicated server and supports multiple disconnected forests?",
@@ -1164,6 +1247,7 @@ window.CL.data.questions = [
 },
 {
 "id": "s302",
+"obj": "2.2",
 "cert": "sc-300",
 "domain": "Implement authentication and access management",
 "q": "Students must not be prompted for MFA on school Chromebooks on campus, but staff must use MFA everywhere. How?",
@@ -1178,8 +1262,9 @@ window.CL.data.questions = [
 },
 {
 "id": "s303",
+"obj": "3.2",
 "cert": "sc-300",
-"domain": "Plan and implement workload identities and apps",
+"domain": "Plan and implement workload identities",
 "q": "A learning platform supports SAML. Where do you configure SSO so staff sign in with district credentials?",
 "c": [
 "Entra ID Enterprise applications (gallery or non-gallery SAML app)",
@@ -1192,8 +1277,9 @@ window.CL.data.questions = [
 },
 {
 "id": "s304",
+"obj": "4.2",
 "cert": "sc-300",
-"domain": "Plan and implement identity governance",
+"domain": "Plan and automate identity governance",
 "q": "Which feature periodically asks group owners to confirm who should still be in the 'SIS Admins' group?",
 "c": [
 "Access reviews",
@@ -1206,8 +1292,9 @@ window.CL.data.questions = [
 },
 {
 "id": "gw01",
+"obj": "1.2",
 "cert": "gws-assoc",
-"domain": "Object management (users, groups, OUs)",
+"domain": "Managing user accounts, domains, and Directory",
 "q": "Students should have Gmail disabled but teachers should keep it. Where is this configured?",
 "c": [
 "Per-user settings for each account",
@@ -1220,8 +1307,9 @@ window.CL.data.questions = [
 },
 {
 "id": "gw02",
+"obj": "5.2",
 "cert": "gws-assoc",
-"domain": "Service configuration (Gmail, Drive, Meet, Chrome)",
+"domain": "Managing browsers and endpoints",
 "q": "Chromebooks must force students to sign in with district accounts only and block guest mode. Which setting?",
 "c": [
 "Chrome user settings > Incognito",
@@ -1234,8 +1322,9 @@ window.CL.data.questions = [
 },
 {
 "id": "gw03",
+"obj": "4.2",
 "cert": "gws-assoc",
-"domain": "Troubleshooting",
+"domain": "Managing security policies and access controls",
 "q": "A teacher cannot see a shared Drive folder a colleague shared. Which tool shows the sharing events and permissions history?",
 "c": [
 "Google Vault",
@@ -1248,8 +1337,9 @@ window.CL.data.questions = [
 },
 {
 "id": "gw04",
+"obj": "4.1",
 "cert": "gws-assoc",
-"domain": "Data access and authentication",
+"domain": "Managing security policies and access controls",
 "q": "Which setting enforces 2-Step Verification for all staff while giving them a two-week enrollment window?",
 "c": [
 "Security > Authentication > 2-Step Verification: Enforcement on, with an enforcement date",
@@ -1262,8 +1352,9 @@ window.CL.data.questions = [
 },
 {
 "id": "it01",
+"obj": "4.5",
 "cert": "itil4",
-"domain": "Practices (incident, problem, change, service desk)",
+"domain": "The ITIL value system",
 "q": "Five teachers report the attendance system is down. Each ticket is an incident. What should the recurring root cause be tracked as?",
 "c": [
 "A service request",
@@ -1276,8 +1367,9 @@ window.CL.data.questions = [
 },
 {
 "id": "it02",
+"obj": "4.5",
 "cert": "itil4",
-"domain": "Key concepts of service management",
+"domain": "The ITIL value system",
 "q": "A teacher asks for a new mouse. In ITIL terms this is a...",
 "c": [
 "Incident",
@@ -1290,8 +1382,9 @@ window.CL.data.questions = [
 },
 {
 "id": "it03",
+"obj": "4.5",
 "cert": "itil4",
-"domain": "Practices (incident, problem, change, service desk)",
+"domain": "The ITIL value system",
 "q": "Which change type is low-risk, pre-authorized and follows a documented procedure, like a monthly firmware update on a known model?",
 "c": [
 "Standard change",
@@ -1304,8 +1397,9 @@ window.CL.data.questions = [
 },
 {
 "id": "it04",
+"obj": "4.2",
 "cert": "itil4",
-"domain": "Guiding principles",
+"domain": "The ITIL value system",
 "q": "Which ITIL guiding principle says to use what you already have before building something new?",
 "c": [
 "Focus on value",
@@ -1319,17 +1413,17 @@ window.CL.data.questions = [
 ];
 /* ENCOR 350-401 v1.2 and Security+ SY0-801 additions */
 window.CL.addQuestions([
-  { id: "en01", cert: "encor", domain: "Architecture", q: "Lightweight access points tunnel their control traffic to a wireless controller. Which protocol and ports do they use?", c: ["LWAPP on TCP 12222", "CAPWAP on UDP 5246 for control and 5247 for data", "GRE on IP protocol 47", "RADIUS on UDP 1812"], a: 1, why: "CAPWAP control runs on UDP 5246 and data on UDP 5247 between APs and the controller." },
-  { id: "en02", cert: "encor", domain: "Virtualization", q: "Which feature gives one router several independent routing tables so overlapping customer networks can coexist?", c: ["VRF", "HSRP", "PBR", "NAT"], a: 0, why: "Virtual routing and forwarding instances keep separate routing tables on the same device." },
-  { id: "en03", cert: "encor", domain: "Virtualization", q: "What does a plain GRE tunnel not provide on its own?", c: ["Multicast support", "Encryption", "Routing protocol adjacency", "Encapsulation of many protocols"], a: 1, why: "GRE encapsulates but does not encrypt; pair it with IPsec when confidentiality matters." },
-  { id: "en04", cert: "encor", domain: "Infrastructure", q: "On a Cisco router, which BGP attribute is compared first when choosing the best path?", c: ["AS path length", "Local preference", "Weight", "MED"], a: 2, why: "Cisco checks the highest weight first; it is local to the router. Local preference follows." },
-  { id: "en05", cert: "encor", domain: "Infrastructure", q: "Which first hop redundancy protocol load balances across several routers with a single virtual IP address?", c: ["HSRP", "VRRP", "GLBP", "OSPF"], a: 2, why: "GLBP gives each router a virtual MAC and answers ARP requests in turn." },
-  { id: "en06", cert: "encor", domain: "Network assurance", q: "You need a copy of traffic from a switch in another building sent to your analyzer across the routed network. Which feature?", c: ["Local SPAN", "RSPAN", "ERSPAN", "NetFlow"], a: 2, why: "ERSPAN encapsulates mirrored traffic in GRE so it can cross Layer 3." },
-  { id: "en07", cert: "encor", domain: "Security", q: "Which feature limits how much traffic can reach a router's CPU to protect it from floods?", c: ["Control plane policing", "Port security", "uRPF", "DHCP snooping"], a: 0, why: "CoPP applies QoS policy to traffic destined to the control plane." },
-  { id: "en08", cert: "encor", domain: "Automation and AI", q: "Which TCP port does NETCONF over SSH use by default?", c: ["22", "443", "830", "8080"], a: 2, why: "NETCONF over SSH listens on 830; RESTCONF uses HTTPS on 443." },
-  { id: "en09", cert: "encor", domain: "Automation and AI", q: "A REST API call creates a new object successfully. Which HTTP status code is expected?", c: ["200 OK", "201 Created", "204 No Content", "401 Unauthorized"], a: 1, why: "201 means the request created a resource; 401 means authentication is missing or invalid." },
-  { id: "sp10", cert: "secplus", domain: "General security concepts", q: "A help desk technician can reset student passwords but not change staff accounts. Which principle is applied?", c: ["Separation of duties", "Least privilege", "Defense in depth", "Non-repudiation"], a: 1, why: "Least privilege grants only the access needed for the job." },
-  { id: "sp11", cert: "secplus", domain: "Threats, vulnerabilities, and attacks", q: "Staff receive email from a lookalike domain that swaps a letter in the district's name. What is this technique?", c: ["Typosquatting", "Pharming", "Whaling", "Watering hole"], a: 0, why: "Typosquatting relies on domains that look like the real one at a glance." },
-  { id: "sp12", cert: "secplus", domain: "Security operations", q: "What does a SOAR platform add to a security operations team?", c: ["Encrypted backups", "Automated, repeatable response playbooks", "Physical access control", "Wireless site surveys"], a: 1, why: "Security orchestration, automation and response runs playbooks across tools." },
-  { id: "sp13", cert: "secplus", domain: "Security program management and oversight", q: "Which document sets the minimum service levels a vendor must meet?", c: ["NDA", "SLA", "MOU", "AUP"], a: 1, why: "A service level agreement defines measurable commitments such as uptime and response times." }
+  { id: "en01", obj: "L1.1c", cert: "encor", domain: "Architecture", q: "Lightweight access points tunnel their control traffic to a wireless controller. Which protocol and ports do they use?", c: ["LWAPP on TCP 12222", "CAPWAP on UDP 5246 for control and 5247 for data", "GRE on IP protocol 47", "RADIUS on UDP 1812"], a: 1, why: "CAPWAP control runs on UDP 5246 and data on UDP 5247 between APs and the controller." },
+  { id: "en02", obj: "2.2", cert: "encor", domain: "Virtualization", q: "Which feature gives one router several independent routing tables so overlapping customer networks can coexist?", c: ["VRF", "HSRP", "PBR", "NAT"], a: 0, why: "Virtual routing and forwarding instances keep separate routing tables on the same device." },
+  { id: "en03", obj: "2.2", cert: "encor", domain: "Virtualization", q: "What does a plain GRE tunnel not provide on its own?", c: ["Multicast support", "Encryption", "Routing protocol adjacency", "Encapsulation of many protocols"], a: 1, why: "GRE encapsulates but does not encrypt; pair it with IPsec when confidentiality matters." },
+  { id: "en04", obj: "3.2", cert: "encor", domain: "Infrastructure", q: "On a Cisco router, which BGP attribute is compared first when choosing the best path?", c: ["AS path length", "Local preference", "Weight", "MED"], a: 2, why: "Cisco checks the highest weight first; it is local to the router. Local preference follows." },
+  { id: "en05", obj: "3.3", cert: "encor", domain: "Infrastructure", q: "Which first hop redundancy protocol load balances across several routers with a single virtual IP address?", c: ["HSRP", "VRRP", "GLBP", "OSPF"], a: 2, why: "GLBP gives each router a virtual MAC and answers ARP requests in turn." },
+  { id: "en06", obj: "4.3", cert: "encor", domain: "Network assurance", q: "You need a copy of traffic from a switch in another building sent to your analyzer across the routed network. Which feature?", c: ["Local SPAN", "RSPAN", "ERSPAN", "NetFlow"], a: 2, why: "ERSPAN encapsulates mirrored traffic in GRE so it can cross Layer 3." },
+  { id: "en07", obj: "5.2", cert: "encor", domain: "Security", q: "Which feature limits how much traffic can reach a router's CPU to protect it from floods?", c: ["Control plane policing", "Port security", "uRPF", "DHCP snooping"], a: 0, why: "CoPP applies QoS policy to traffic destined to the control plane." },
+  { id: "en08", obj: "4.6", cert: "encor", domain: "Network assurance", q: "Which TCP port does NETCONF over SSH use by default?", c: ["22", "443", "830", "8080"], a: 2, why: "NETCONF over SSH listens on 830; RESTCONF uses HTTPS on 443." },
+  { id: "en09", obj: "6.5", cert: "encor", domain: "Automation and artificial intelligence", q: "A REST API call creates a new object successfully. Which HTTP status code is expected?", c: ["200 OK", "201 Created", "204 No Content", "401 Unauthorized"], a: 1, why: "201 means the request created a resource; 401 means authentication is missing or invalid." },
+  { id: "sp10", obj: "4.5", cert: "secplus", domain: "Security operations", q: "A help desk technician can reset student passwords but not change staff accounts. Which principle is applied?", c: ["Separation of duties", "Least privilege", "Defense in depth", "Non-repudiation"], a: 1, why: "Least privilege grants only the access needed for the job." },
+  { id: "sp11", obj: "2.2", cert: "secplus", domain: "Threats, vulnerabilities, and attacks", q: "Staff receive email from a lookalike domain that swaps a letter in the district's name. What is this technique?", c: ["Typosquatting", "Pharming", "Whaling", "Watering hole"], a: 0, why: "Typosquatting relies on domains that look like the real one at a glance." },
+  { id: "sp12", obj: "4.6", cert: "secplus", domain: "Security operations", q: "What does a SOAR platform add to a security operations team?", c: ["Encrypted backups", "Automated, repeatable response playbooks", "Physical access control", "Wireless site surveys"], a: 1, why: "Security orchestration, automation and response runs playbooks across tools." },
+  { id: "sp13", obj: "5.3", cert: "secplus", domain: "Security program management and oversight", q: "Which document sets the minimum service levels a vendor must meet?", c: ["NDA", "SLA", "MOU", "AUP"], a: 1, why: "A service level agreement defines measurable commitments such as uptime and response times." }
 ]);

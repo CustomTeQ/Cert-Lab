@@ -1,20 +1,20 @@
-/* Certification catalog. Facts checked against vendor pages on November 27, 2026. Entries with a path field link to a full learning path. */
+/* Certification catalog. Facts re-checked against vendor sources on November 27, 2026 (Phase 0 audit; see data/blueprints.js for objective sources). Entries with a path field link to a full learning path. */
 window.CL.data.checked = "2026-11-27";
 window.CL.data.catalog = [
  {
   "id": "ccna",
   "vendor": "Cisco",
   "name": "CCNA",
-  "code": "200-301 v1.1 (v2.0 from Feb 3, 2027)",
+  "code": "200-301 v1.1 now; v2.0 from February 3, 2027",
   "level": "Associate",
   "role": "Network administrator",
-  "watch": "v2.0 from Feb 3, 2027",
+  "watch": "v2.0 starts February 3, 2027",
   "launched": "2024-08-20",
   "retire": null,
-  "retireNote": "Same exam number. v1.1 is the live exam through February 2, 2027, and v2.0 is the only version from February 3, 2027 (Cisco published the v2.0 topics on May 20, 2026). The Cert Lab path follows the v2.0 domains and still covers everything v1.1 tests.",
+  "retireNote": "Same exam number. v1.1 is the live exam through February 2, 2027, and v2.0 is the only version from February 3, 2027 (Cisco published the v2.0 topics on May 20, 2026). This path follows v2.0. Lessons and questions that only v1.1 tests are marked legacy.",
   "cost": "$300",
-  "format": "About 100 questions, 120 minutes. Multiple choice, drag and drop, and simulations.",
-  "official": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/associate/ccna/index.html",
+  "format": "120 minutes. Cisco does not publish the question count or the passing score. Expect multiple choice, drag and drop, and lab simulations.",
+  "official": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/exams-and-training.html",
   "objectives": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf",
   "why": "The standard network cert. For a district, VLANs per building, inter-VLAN routing, DHCP relay, ACLs and wireless controllers are everyday topics.",
   "domains": [
@@ -83,10 +83,10 @@ window.CL.data.catalog = [
   "role": "Senior network engineer",
   "launched": "2026-03-19",
   "retire": null,
-  "retireNote": "Version 1.2 replaced v1.1 on March 19, 2026. ENCOR is the core exam for CCNP Enterprise and earns the Cisco Certified Specialist, Enterprise Core.",
+  "retireNote": "v1.2 replaced v1.1 on March 19, 2026. Wireless topics moved to the new CCNP Wireless core exam (350-101 WLCOR).",
   "cost": "$400",
-  "format": "About 90 to 110 questions, 120 minutes.",
-  "official": "https://cisco.com/site/us/en/learn/training-certifications/exams/encor.html",
+  "format": "120 minutes. Cisco does not publish the question count or the passing score.",
+  "official": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccnp-enterprise/exams-and-training.html",
   "objectives": "https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf",
   "why": "The step after CCNA. Enterprise campus design, OSPF and BGP in depth, wireless architecture, SD-Access and SD-WAN, security, and automation with APIs. Take it once CCNA topics feel like second nature.",
   "domains": [
@@ -111,7 +111,7 @@ window.CL.data.catalog = [
     20
    ],
    [
-    "Automation and AI",
+    "Automation and artificial intelligence",
     15
    ]
   ],
@@ -128,45 +128,46 @@ window.CL.data.catalog = [
   "code": "100-150",
   "level": "Entry",
   "role": "Network support",
-  "launched": "2023-07-01",
+  "launched": "2023-04-26",
   "retire": null,
   "retireNote": "Current. A good stepping stone to CCNA.",
-  "cost": "$125 (delivered by Certiport)",
-  "format": "About 40-50 questions, 50 minutes.",
+  "cost": "$125",
+  "format": "50 minutes. Cisco does not publish the question count, the passing score or domain weights.",
   "official": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-networking.html",
-  "objectives": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-networking.html",
+  "objectives": "https://learningnetwork.cisco.com/s/ccst-networking-exam-topics",
   "why": "Covers addressing, cabling, and simple diagnostics. Ideal if you need to prove networking basics before committing to CCNA.",
   "domains": [
    [
     "Standards and concepts",
-    17
+    20
    ],
    [
     "Addressing and subnet formats",
-    17
+    12
    ],
    [
     "Endpoints and media types",
-    17
+    16
    ],
    [
     "Infrastructure",
-    17
+    20
    ],
    [
     "Diagnosing problems",
-    16
+    20
    ],
    [
     "Security",
-    16
+    12
    ]
   ],
   "plan": [
    "Week 1: TCP/IP, IPv4 and IPv6 addressing.",
    "Week 2: Cabling, Wi-Fi, switches and routers.",
    "Week 3: ping, traceroute, ipconfig, common faults, then practice."
-  ]
+  ],
+  "weightNote": "Cisco publishes no domain weights for CCST. The percentages shown are each domain’s share of the 25 published topics, used only to balance practice questions."
  },
  {
   "id": "ccst-it",
@@ -175,45 +176,47 @@ window.CL.data.catalog = [
   "code": "100-140",
   "level": "Entry",
   "role": "Help desk and site tech",
-  "launched": "2023-07-01",
+  "launched": "2024-06-01",
   "retire": null,
   "retireNote": "Current. Cisco kept the CCST name and codes in its 2026 refresh.",
-  "cost": "$125 (delivered by Certiport)",
-  "format": "About 40-50 questions, 50 minutes.",
-  "official": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/entry/ccst-it-support/index.html",
-  "objectives": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/entry/ccst-it-support/index.html",
+  "cost": "$125",
+  "format": "50 minutes. Cisco does not publish the question count, the passing score or domain weights.",
+  "official": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-it-support.html",
+  "objectives": "https://learningnetwork.cisco.com/s/ccst-it-support-exam-topics",
   "why": "A quick, inexpensive credential that mirrors a school help desk day: tickets, Windows apps, connectivity, basic security.",
   "domains": [
    [
     "IT support job tasks and responsibilities",
-    17
+    14
    ],
    [
-    "Hardware",
-    17
+    "Hardware issues",
+    24
    ],
    [
-    "Connectivity and networking",
-    17
+    "Connectivity and resource access issues",
+    14
    ],
    [
-    "Windows OS and applications",
-    17
+    "Operating system and application issues",
+    24
    ],
    [
-    "Security",
-    16
+    "Common threats and preventions",
+    14
    ],
    [
-    "Troubleshooting",
-    16
+    "Job tools",
+    10
    ]
   ],
   "plan": [
    "Week 1: Ticketing, escalation, documentation habits.",
    "Week 2: Hardware, peripherals, connectivity.",
    "Week 3: Windows tools, accounts, security basics, then practice."
-  ]
+  ],
+  "launchedText": "June 2024",
+  "weightNote": "Cisco publishes no domain weights for CCST. The percentages shown are each domain’s share of the 21 published topics, used only to balance practice questions."
  },
  {
   "id": "netplus",
@@ -224,11 +227,11 @@ window.CL.data.catalog = [
   "role": "Network support and junior admin",
   "launched": "2024-06-20",
   "retire": null,
-  "retireNote": "Not announced. Estimated around late 2027 based on the 3-year cycle.",
-  "cost": "$369",
+  "retireNote": "CompTIA has not announced a retirement date. It says exams usually retire about three years after launch, so expect a new version around 2027.",
+  "cost": "$399",
   "format": "Up to 90 questions, 90 minutes. Pass: 720 of 900.",
   "official": "https://www.comptia.org/en-us/certifications/network/",
-  "objectives": "https://www.comptia.org/en-us/certifications/network/",
+  "objectives": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652",
   "why": "Covers VLANs, DHCP, DNS, PoE, switching and Wi-Fi. This is the vocabulary you need to work tickets with the district network team.",
   "domains": [
    [
@@ -267,11 +270,11 @@ window.CL.data.catalog = [
   "code": "SY0-801 (V8). SY0-701 available until June 11, 2027",
   "level": "Associate",
   "role": "Security-aware admin",
-  "watch": "SY0-801 is live",
+  "watch": "SY0-701 retires June 11, 2027",
   "launched": "2026-11-17",
   "retire": null,
-  "retireNote": "SY0-801 launched November 17, 2026. SY0-701 stays available in English until June 11, 2027 and earns the same certification, so pick one version and study its objectives.",
-  "cost": "$404",
+  "retireNote": "SY0-801 (V8) launched November 17, 2026. SY0-701 (V7) stays available in English until June 11, 2027 (August 13, 2027 in Japanese, Portuguese, Spanish and Thai). This track follows SY0-801.",
+  "cost": "$439",
   "format": "Up to 90 questions, 90 minutes. Multiple choice and performance-based. Pass: 750 of 900.",
   "official": "https://www.comptia.org/en-us/certifications/security/",
   "objectives": "https://www.comptia.org/en-us/certifications/security/v8/",
@@ -337,7 +340,7 @@ window.CL.data.catalog = [
   "launched": "2025-03-25",
   "retire": null,
   "retireNote": "Not announced. CompTIA usually retires a version about 3 years after launch, so expect roughly late 2028.",
-  "cost": "$265 per exam (two exams)",
+  "cost": "$274 per exam (two exams)",
   "format": "Up to 90 questions, 90 minutes each. Pass: 675 (Core 1), 700 (Core 2). Includes performance-based items.",
   "official": "https://www.comptia.org/en-us/certifications/a/",
   "objectives": "https://www.comptia.org/en-us/certifications/a/core-1-and-2-v15/",
@@ -356,7 +359,7 @@ window.CL.data.catalog = [
     25
    ],
    [
-    "Core 1: Virtualization and cloud",
+    "Core 1: Virtualization and cloud computing",
     11
    ],
    [
@@ -396,11 +399,11 @@ window.CL.data.catalog = [
   "role": "Server and virtualization admin",
   "launched": "2021-05-18",
   "retire": null,
-  "retireNote": "Server+ does not expire and this version has no announced retirement, but it is older than other CompTIA exams. Check for a V6 announcement before you book.",
-  "cost": "$369",
+  "retireNote": "SK0-005 is current. CompTIA is running the SK1-006 beta from November 12, 2026 to February 4, 2027 and expects the new Server+ exam in summer 2027.",
+  "cost": "$399",
   "format": "Up to 90 questions, 90 minutes. Pass: 750 of 900.",
   "official": "https://www.comptia.org/en-us/certifications/server/",
-  "objectives": "https://www.comptia.org/en-us/certifications/server/",
+  "objectives": "https://lecbyo.files.cmp.optimizely.com/download/1eba6d54bef111ef9480da43816a42bf",
   "why": "Useful if you touch the site server closet: RAID, backups, Hyper-V hosts, UPS, and disaster recovery for the building.",
   "domains": [
    [
@@ -425,7 +428,8 @@ window.CL.data.catalog = [
    "Week 2: Server roles, virtualization, scripting, licensing.",
    "Week 3: Backup types, DR, physical and logical security.",
    "Week 4: Troubleshooting scenarios and practice exams."
-  ]
+  ],
+  "watch": "SK0-006 expected summer 2027"
  },
  {
   "id": "az-802",
@@ -436,40 +440,40 @@ window.CL.data.catalog = [
   "role": "Active Directory and Windows Server admin",
   "launched": "2026-08-01",
   "retire": null,
-  "retireNote": "One exam, Administering Windows Server, replaces AZ-800 and AZ-801. Domain weights below are the ranges in the official study guide.",
+  "retireNote": "AZ-802 replaced AZ-800 and AZ-801, which retired on September 30, 2026. Microsoft renamed the certification Windows Server Administrator Associate.",
   "cost": "$165",
-  "format": "About 40-60 questions, 120 minutes. Pass: 700 of 1000.",
-  "official": "https://learn.microsoft.com/en-us/credentials/certifications/windows-server-hybrid-administrator/",
+  "format": "Microsoft lists 100 minutes for associate exams without labs and 120 minutes when labs may appear; most exams have 40 to 60 questions. Pass: 700 of 1000.",
+  "official": "https://learn.microsoft.com/en-us/credentials/certifications/windows-server-administrator-associate/",
   "objectives": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802",
   "why": "This is the Active Directory cert: domain controllers, OUs, Group Policy, DNS, DHCP, file shares, Hyper-V, backup and hybrid identity. It is the heart of district sysadmin work.",
   "domains": [
    [
     "Deploy and manage AD DS",
-    23
+    20.9
    ],
    [
     "Manage Windows Server instances and workloads in a hybrid environment",
-    13
+    11.6
    ],
    [
     "Manage virtual machines",
-    13
+    11.6
    ],
    [
     "Implement and manage an on-premises and hybrid networking infrastructure",
-    13
+    11.6
    ],
    [
     "Manage storage and file services",
-    18
+    16.3
    ],
    [
     "Secure Windows Server infrastructure",
-    13
+    11.6
    ],
    [
     "Monitor and troubleshoot Windows Server environments",
-    18
+    16.3
    ]
   ],
   "plan": [
@@ -488,7 +492,9 @@ window.CL.data.catalog = [
    "15-20%",
    "10-15%",
    "15-20%"
-  ]
+  ],
+  "launchedText": "August 2026 (beta opened July 2026)",
+  "weightNote": "Microsoft publishes ranges. Practice questions aim for each range’s midpoint, scaled so the domains total 100."
  },
  {
   "id": "md-102",
@@ -499,32 +505,32 @@ window.CL.data.catalog = [
   "role": "Windows 11 deployment and device management",
   "launched": "2023-05-02",
   "retire": null,
-  "retireNote": "Microsoft updated the skills measured on October 27, 2026 and added a fifth area on automation, monitoring and reporting. Re-download the study guide before you book.",
+  "retireNote": "Skills measured were updated on October 27, 2026. New areas include Security Copilot agents in Intune, Windows Backup, Windows 365 Cloud PCs, Cloud PKI and Microsoft Tunnel for MAM.",
   "cost": "$165",
-  "format": "40-60 questions, about 100 minutes. Pass: 700 of 1000.",
+  "format": "Microsoft lists 100 minutes for associate exams without labs; most exams have 40 to 60 questions. Pass: 700 of 1000.",
   "official": "https://learn.microsoft.com/en-us/credentials/certifications/modern-desktop/",
   "objectives": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/md-102",
   "why": "The single most relevant Microsoft cert for school device work: Autopilot and Autopilot device preparation, Intune policies, Windows Update rings, Entra join vs hybrid join, app deployment, and compliance.",
   "domains": [
    [
     "Prepare infrastructure for devices",
-    23
+    23.1
    ],
    [
     "Manage and maintain devices",
-    28
+    28.2
    ],
    [
     "Protect devices",
-    18
+    17.9
    ],
    [
     "Manage and secure applications",
-    18
+    17.9
    ],
    [
     "Optimize endpoint operations by using automation, monitoring, and reporting",
-    13
+    12.8
    ]
   ],
   "plan": [
@@ -539,8 +545,9 @@ window.CL.data.catalog = [
    "25-30%",
    "15-20%",
    "15-20%",
-   "about 10-15% (not yet confirmed)"
-  ]
+   "10-15%"
+  ],
+  "weightNote": "Microsoft publishes ranges. Practice questions aim for each range’s midpoint, scaled so the domains total 100."
  },
  {
   "id": "az-900",
@@ -551,31 +558,37 @@ window.CL.data.catalog = [
   "role": "Everyone",
   "launched": "2018-10-01",
   "retire": null,
-  "retireNote": "Current. Updated January 14, 2026 to add AI content. Fundamentals certs do not expire.",
+  "retireNote": "Skills measured were updated on July 20, 2026.",
   "cost": "$99",
-  "format": "40-60 questions, 45 minutes. Pass: 700 of 1000.",
+  "format": "45 minutes; most exams have 40 to 60 questions. Pass: 700 of 1000.",
   "official": "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/",
   "objectives": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900",
   "why": "Districts run Entra ID, Intune and often Azure backup or virtual desktops. AZ-900 gives you the vocabulary before MD-102 or AZ-104.",
   "domains": [
    [
     "Cloud concepts",
-    28
+    28.2
    ],
    [
     "Azure architecture and services",
-    38
+    38.5
    ],
    [
     "Azure management and governance",
-    34
+    33.3
    ]
   ],
   "plan": [
    "Week 1: Cloud models, shared responsibility, regions, resource groups.",
    "Week 2: Compute, storage, networking, identity services.",
    "Week 3: Cost management, governance, monitoring, practice exams."
-  ]
+  ],
+  "ranges": [
+   "25-30%",
+   "35-40%",
+   "30-35%"
+  ],
+  "weightNote": "Microsoft publishes ranges. Practice questions aim for each range’s midpoint, scaled so the domains total 100."
  },
  {
   "id": "az-104",
@@ -584,41 +597,49 @@ window.CL.data.catalog = [
   "code": "AZ-104",
   "level": "Associate",
   "role": "Cloud administrator",
-  "launched": "2020-04-02",
+  "launched": "2020-02-24",
   "retire": null,
-  "retireNote": "Current and unchanged by the 2026 retirements.",
+  "retireNote": "Skills measured were updated on April 17, 2026.",
   "cost": "$165",
-  "format": "40-60 questions, about 100 minutes. Pass: 700 of 1000.",
+  "format": "100 minutes; most exams have 40 to 60 questions. Pass: 700 of 1000.",
   "official": "https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/",
   "objectives": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
   "why": "If the district hosts servers, backups or Azure Virtual Desktop in Azure, this is the admin cert.",
   "domains": [
    [
     "Manage Azure identities and governance",
-    22
+    24.3
    ],
    [
     "Implement and manage storage",
-    18
+    18.9
    ],
    [
     "Deploy and manage compute",
-    22
+    24.3
    ],
    [
     "Implement and manage virtual networking",
-    18
+    18.9
    ],
    [
     "Monitor and maintain resources",
-    12
+    13.5
    ]
   ],
   "plan": [
    "Month 1: Entra ID, RBAC, policy, subscriptions, storage accounts.",
    "Month 2: VMs, scale sets, app services, containers, VNets, NSGs, DNS.",
    "Month 3: Backup, Monitor, Log Analytics, practice exams."
-  ]
+  ],
+  "ranges": [
+   "20-25%",
+   "15-20%",
+   "20-25%",
+   "15-20%",
+   "10-15%"
+  ],
+  "weightNote": "Microsoft publishes ranges. Practice questions aim for each range’s midpoint, scaled so the domains total 100."
  },
  {
   "id": "sc-900",
@@ -629,35 +650,42 @@ window.CL.data.catalog = [
   "role": "Everyone",
   "launched": "2021-03-31",
   "retire": null,
-  "retireNote": "Current. Fundamentals certs do not expire.",
+  "retireNote": "Skills measured were updated on October 21, 2026.",
   "cost": "$99",
-  "format": "40-60 questions, 45 minutes. Pass: 700 of 1000.",
+  "format": "45 minutes; most exams have 40 to 60 questions. Pass: 700 of 1000.",
   "official": "https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/",
   "objectives": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-900",
   "why": "Entra ID, Conditional Access, Defender and Purview explained at the level a site tech needs when students or staff hit MFA and access problems.",
   "domains": [
    [
     "Security, compliance and identity concepts",
-    12
+    12.5
    ],
    [
     "Microsoft Entra capabilities",
-    28
+    27.5
    ],
    [
     "Microsoft security solutions",
-    38
+    37.5
    ],
    [
     "Microsoft compliance solutions",
-    22
+    22.5
    ]
   ],
   "plan": [
    "Week 1: Zero trust, identity concepts, Entra ID objects.",
    "Week 2: Authentication, Conditional Access, Defender family.",
    "Week 3: Purview, compliance, practice exams."
-  ]
+  ],
+  "ranges": [
+   "10-15%",
+   "25-30%",
+   "35-40%",
+   "20-25%"
+  ],
+  "weightNote": "Microsoft publishes ranges. Practice questions aim for each range’s midpoint, scaled so the domains total 100."
  },
  {
   "id": "sc-300",
@@ -668,28 +696,28 @@ window.CL.data.catalog = [
   "role": "Entra ID and hybrid identity",
   "launched": "2021-03-31",
   "retire": null,
-  "retireNote": "Current.",
+  "retireNote": "Skills measured were updated on October 28, 2026.",
   "cost": "$165",
-  "format": "40-60 questions, about 100 minutes. Pass: 700 of 1000.",
+  "format": "100 minutes; most exams have 40 to 60 questions. Pass: 700 of 1000.",
   "official": "https://learn.microsoft.com/en-us/credentials/certifications/identity-and-access-administrator/",
   "objectives": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-300",
   "why": "Districts sync on-prem AD to Entra ID with Entra Connect or Cloud Sync. SC-300 covers that sync, Conditional Access, MFA, SSO for apps like Clever and Google, and access reviews.",
   "domains": [
    [
     "Implement and manage user identities",
-    22
+    23.7
    ],
    [
     "Implement authentication and access management",
-    28
+    28.9
    ],
    [
-    "Plan and implement workload identities and apps",
-    18
+    "Plan and implement workload identities",
+    23.7
    ],
    [
-    "Plan and implement identity governance",
-    22
+    "Plan and automate identity governance",
+    23.7
    ]
   ],
   "plan": [
@@ -697,7 +725,14 @@ window.CL.data.catalog = [
    "Week 3-4: MFA, passwordless, Conditional Access, Identity Protection.",
    "Week 5: Enterprise apps, SSO (SAML), app registrations.",
    "Week 6: Entitlement management, access reviews, PIM, practice exams."
-  ]
+  ],
+  "ranges": [
+   "20-25%",
+   "25-30%",
+   "20-25%",
+   "20-25%"
+  ],
+  "weightNote": "Microsoft publishes ranges. Practice questions aim for each range’s midpoint, scaled so the domains total 100."
  },
  {
   "id": "clf",
@@ -710,9 +745,9 @@ window.CL.data.catalog = [
   "retire": null,
   "retireNote": "Current. Only some non-English language editions retire at the end of 2026.",
   "cost": "$100",
-  "format": "65 questions, 90 minutes. Pass: 700 of 1000.",
+  "format": "65 questions (50 scored, 15 unscored), 90 minutes. Pass: 700 of 1000.",
   "official": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
-  "objectives": "https://docs.aws.amazon.com/aws-certification/latest/examguides/aws-certification-exam-guides.html",
+  "objectives": "https://docs.aws.amazon.com/aws-certification/latest/examguides/cloud-practitioner-02.html",
   "why": "Many district apps and SIS vendors host on AWS. Knowing regions, IAM, S3 and the shared responsibility model helps with vendor conversations and data privacy reviews.",
   "domains": [
    [
@@ -750,9 +785,9 @@ window.CL.data.catalog = [
   "retire": null,
   "retireNote": "Current. No retirement announced despite recurring rumors.",
   "cost": "$150",
-  "format": "65 questions, 130 minutes. Pass: 720 of 1000.",
-  "official": "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
-  "objectives": "https://docs.aws.amazon.com/aws-certification/latest/examguides/aws-certification-exam-guides.html",
+  "format": "65 questions (50 scored, 15 unscored), 130 minutes. Pass: 720 of 1000.",
+  "official": "https://aws.amazon.com/certification/certified-solution-architect-associate/",
+  "objectives": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.pdf",
   "why": "The most requested AWS cert. Useful if the district moves backups, DR, or web services to AWS.",
   "domains": [
    [
@@ -789,9 +824,9 @@ window.CL.data.catalog = [
   "retire": null,
   "retireNote": "Replaced SysOps Administrator SOA-C02 on September 29, 2025. No lab section anymore.",
   "cost": "$150",
-  "format": "65 questions, 130 minutes. Pass: 720 of 1000.",
+  "format": "65 questions (50 scored, 15 unscored), 130 minutes. Pass: 720 of 1000.",
   "official": "https://aws.amazon.com/certification/certified-cloudops-engineer-associate/",
-  "objectives": "https://docs.aws.amazon.com/aws-certification/latest/examguides/aws-certification-exam-guides.html",
+  "objectives": "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.pdf",
   "why": "The closest AWS cert to sysadmin work: monitoring, patching with Systems Manager, backups, IAM and networking.",
   "domains": [
    [
@@ -828,34 +863,37 @@ window.CL.data.catalog = [
   "code": "Associate",
   "level": "Associate",
   "role": "Google Workspace admin (district email, Drive, Chromebooks)",
-  "launched": "2025-01-28",
   "retire": null,
   "retireNote": "Current. It replaced the Professional Google Workspace Administrator exam, which retired December 31, 2024.",
   "cost": "$125",
-  "format": "About 50-60 questions, 2 hours.",
+  "format": "50 to 60 multiple choice and multiple select questions, 2 hours. Google does not publish the passing score.",
   "official": "https://cloud.google.com/learn/certification/associate-google-workspace-administrator",
-  "objectives": "https://cloud.google.com/learn/certification/guides/associate-google-workspace-administrator",
+  "objectives": "https://services.google.com/fh/files/misc/associate_google_workspace_administrator_exam_guide_english.pdf",
   "why": "Many school districts run Google Workspace for mail, calendar and collaboration, and students sign in to Chromebooks with district accounts. This cert covers OUs, Chrome policies, Gmail routing, DLP and troubleshooting.",
   "domains": [
    [
-    "Object management (users, groups, OUs)",
+    "Managing user accounts, domains, and Directory",
     20
    ],
    [
-    "Service configuration (Gmail, Drive, Meet, Chrome)",
-    25
+    "Managing core Workspace services",
+    23
    ],
    [
-    "Troubleshooting",
-    20
-   ],
-   [
-    "Data access and authentication",
-    20
-   ],
-   [
-    "Security and compliance",
+    "Managing data governance and compliance",
     15
+   ],
+   [
+    "Managing security policies and access controls",
+    20
+   ],
+   [
+    "Managing browsers and endpoints",
+    10
+   ],
+   [
+    "Monitoring and troubleshooting common issues",
+    13
    ]
   ],
   "plan": [
@@ -863,48 +901,57 @@ window.CL.data.catalog = [
    "Week 2: Gmail routing and compliance, Drive sharing, Meet.",
    "Week 3: Chrome and Chromebook policies, SSO, 2-Step Verification.",
    "Week 4: Reports, audit logs, troubleshooting, practice exams."
-  ]
+  ],
+  "launchedText": "Early 2025 (Google lists no exact date)"
  },
  {
   "id": "itil4",
   "vendor": "PeopleCert",
-  "name": "ITIL 4 Foundation",
-  "code": "ITIL 4 Foundation",
+  "name": "ITIL Foundation (Version 5)",
+  "code": "ITIL Foundation (Version 5)",
   "level": "Foundational",
   "role": "Help desk and service management",
-  "launched": "2019-02-28",
-  "retire": "2027-12-31",
-  "retireNote": "PeopleCert plans to sunset ITIL 4 Foundation on December 31, 2027 and has introduced ITIL Foundation (Version 5) as the new exam. If you are starting fresh, check whether your training provider has moved to Version 5.",
-  "cost": "About $600 including the required official course or exam bundle",
-  "format": "40 questions, 60 minutes. Pass: 26 of 40 (65%).",
-  "official": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-foundation-2565",
-  "objectives": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-foundation-2565",
+  "launched": "2026-02-12",
+  "retireNote": "ITIL Foundation (Version 5) launched in February 2026 and is the current entry exam. ITIL 4 Foundation is still sold; a PeopleCert training partner reports ITIL 4 modules are planned to end on December 31, 2027. ITIL 4 holders can take the shorter Foundation Bridge.",
+  "cost": "$690 exam bundle list price on PeopleCert (sales are common)",
+  "format": "40 multiple choice questions, 60 minutes, closed book. Pass: 26 of 40 (65%).",
+  "official": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/itil-1/itil-5-foundation-version-50-4154/",
+  "objectives": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/itil-1/itil-5-foundation-version-50-4154/",
   "why": "The language of ticket queues: incidents, requests, problems, changes, SLAs. Helps when the district formalizes a service desk.",
   "domains": [
    [
-    "Key concepts of service management",
-    20
+    "Key ITIL terms and definitions",
+    30
    ],
    [
-    "Guiding principles",
-    15
-   ],
-   [
-    "Four dimensions",
+    "The ITIL four dimensions of product and service management",
     10
    ],
    [
-    "Service value system and chain",
-    20
+    "The ITIL product and service lifecycle",
+    10
    ],
    [
-    "Practices (incident, problem, change, service desk)",
-    35
+    "The ITIL value system",
+    40
+   ],
+   [
+    "Value stream identification, mapping, and management",
+    5
+   ],
+   [
+    "ITIL and AI",
+    2.5
+   ],
+   [
+    "ITIL and other frameworks",
+    2.5
    ]
   ],
   "plan": [
-   "Week 1: Concepts, value, guiding principles.",
-   "Week 2: Service value chain and the 15 practices, then practice exams."
+   "Week 1: Key terms (products, services, value co-creation, service relationships), the four dimensions and the product and service lifecycle.",
+   "Week 2: The ITIL value system: guiding principles, governance, the value chain, management practices and continual improvement.",
+   "Week 3: Value streams, ITIL and AI, ITIL with DevOps and PRINCE2, then timed 40-question practice runs."
   ]
  }
 ];
