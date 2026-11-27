@@ -42,7 +42,7 @@ Most lab tasks check the live state of the devices rather than the exact command
 
 ## 🚀 Use it
 
-- **Online:** https://customteq.github.io/cert-lab/ once GitHub Pages is turned on (below)
+- **Online:** https://customteq.github.io/Cert-Lab/ once GitHub Pages is turned on (below)
 - **On your computer:** download the repository and open `index.html`, or run `python3 -m http.server` in the folder and browse to `http://localhost:8000`
 - **Move your progress:** Backup and restore saves everything to a file or to text you can copy and paste on another device
 
@@ -83,7 +83,7 @@ The workflow in `.github/workflows/pages.yml` runs every check first, then publi
 
 ## ✅ Checks
 
-Run every command-line check from the repository root (Node 20 or newer):
+Run every command-line check from the repository root (Node 20 or newer; the workflow uses Node 24):
 
 ```sh
 sh tools/run-all.sh
