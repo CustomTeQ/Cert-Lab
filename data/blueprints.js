@@ -1,7 +1,7 @@
 /* Official exam blueprints, checked against vendor sources on November 27, 2026.
    Each objective is [id, domain number, official verb, short label, sub-objectives]. Labels are Cert Lab paraphrases,
    not vendor text; open the source link for the exact wording. legacy lists topics from an earlier version that
-   some lessons still teach; they never count toward coverage. 422 objectives, 346 sub-objectives. */
+   some lessons still teach; they never count toward coverage. 423 objectives, 346 sub-objectives. */
 window.CL.data.blueprints = {
  "ccna": {
   "exam": "200-301 CCNA v2.0",
@@ -248,35 +248,36 @@ window.CL.data.blueprints = {
    {"name": "Security program management and oversight", "target": 14}
   ],
   "objectives": [
-   ["1.1", 1, "compare", "Types of security controls"],
+   ["1.1", 1, "explain", "Security concepts and controls: CIA, AAA, zero trust, least privilege, control categories and types"],
    ["1.2", 1, "demonstrate", "How change management affects security"],
-   ["1.3", 1, "explain", "Choosing the right cryptographic solution"],
-   ["2.1", 2, "compare", "Threat actors and motivations"],
-   ["2.2", 2, "explain", "Threat vectors and attack surfaces"],
-   ["2.3", 2, "analyze", "Indicators of malicious activity"],
-   ["2.4", 2, "examine", "Common vulnerabilities and their risks"],
-   ["2.5", 2, "explain", "Security risks of artificial intelligence"],
+   ["1.3", 1, "explain", "Choosing appropriate cryptographic solutions"],
+   ["2.1", 2, "explain", "Characteristics of threats and vulnerabilities"],
+   ["2.2", 2, "describe", "Threat actors and motivations"],
+   ["2.3", 2, "describe", "Threat vectors and sources"],
+   ["2.4", 2, "explain", "Vulnerability types and attack surfaces"],
+   ["2.5", 2, "analyze", "Indicators of malicious activity"],
+   ["2.6", 2, "summarize", "Threats and vulnerabilities of AI usage"],
    ["3.1", 3, "compare", "Security implications of architecture models"],
-   ["3.2", 3, "apply", "Security principles for enterprise infrastructure"],
-   ["3.3", 3, "understand", "Data protection concepts"],
+   ["3.2", 3, "manage", "Security architecture that protects the infrastructure"],
+   ["3.3", 3, "summarize", "Concepts and strategies that protect data"],
    ["3.4", 3, "explain", "Resilience and recovery in security architecture"],
-   ["4.1", 4, "apply", "Security techniques for computing resources"],
-   ["4.2", 4, "explain", "Asset management concepts and practices"],
-   ["4.3", 4, "analyze", "Vulnerability indicators and mitigations"],
-   ["4.4", 4, "describe", "Security monitoring and alerting"],
-   ["4.5", 4, "manage", "Identity and access controls"],
-   ["4.6", 4, "explain", "Automation and orchestration in security operations"],
-   ["4.7", 4, "implement", "Incident response activities"],
-   ["4.8", 4, "use", "Data sources to support investigations"],
-   ["5.1", 5, "define", "Elements of a security governance program"],
-   ["5.2", 5, "manage", "Risk management processes"],
-   ["5.3", 5, "explain", "Third-party risk management"],
-   ["5.4", 5, "support", "Compliance and privacy"],
-   ["5.5", 5, "compare", "Audits and assessments"],
-   ["5.6", 5, "promote", "Security awareness practices"]
+   ["4.1", 4, "apply", "Mitigating controls that secure the environment"],
+   ["4.2", 4, "explain", "Hardware, software and data asset management"],
+   ["4.3", 4, "perform", "Vulnerability management tasks"],
+   ["4.4", 4, "explain", "Security alerting and monitoring"],
+   ["4.5", 4, "apply", "Identity and access management"],
+   ["4.6", 4, "apply", "Automation and orchestration for secure operations"],
+   ["4.7", 4, "summarize", "Incident response activities"],
+   ["4.8", 4, "use", "Data, artifacts and sources to support an investigation"],
+   ["5.1", 5, "explain", "Governance, risk and compliance artifacts"],
+   ["5.2", 5, "explain", "Risk management processes"],
+   ["5.3", 5, "explain", "Third-party risk assessment and management"],
+   ["5.4", 5, "summarize", "Effective security compliance"],
+   ["5.5", 5, "explain", "Audit and assessment activities"],
+   ["5.6", 5, "apply", "Security awareness to improve organizational security"]
   ],
   "notes": [
-   "Objective list: https://www.comptia.org/en-au/certifications/security/v8/ (objective names in page order; the V8 objectives PDF link on that page needs one fetch approval, so numbering here follows page order)"
+   "Objective list: Official objectives document version 2.0 (27 objectives). The V8 web page summary leaves out 2.1, characteristics of threats and vulnerabilities."
   ]
  },
  "aplus": {

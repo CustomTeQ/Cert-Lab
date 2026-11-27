@@ -242,7 +242,7 @@ window.CL.data.questions = [
 },
 {
 "id": "sp02",
-"obj": "2.3",
+"obj": "2.5",
 "cert": "secplus",
 "domain": "Threats, vulnerabilities, and attacks",
 "q": "Which attack does enabling MFA with number matching specifically mitigate?",
@@ -257,7 +257,7 @@ window.CL.data.questions = [
 },
 {
 "id": "sp03",
-"obj": "3.2",
+"obj": "3.1",
 "cert": "secplus",
 "domain": "Security architecture",
 "q": "Student Chromebooks, staff laptops and HVAC controllers share a building. Which design best limits lateral movement?",
@@ -1422,8 +1422,8 @@ window.CL.addQuestions([
   { id: "en07", obj: "5.2", cert: "encor", domain: "Security", q: "Which feature limits how much traffic can reach a router's CPU to protect it from floods?", c: ["Control plane policing", "Port security", "uRPF", "DHCP snooping"], a: 0, why: "CoPP applies QoS policy to traffic destined to the control plane." },
   { id: "en08", obj: "4.6", cert: "encor", domain: "Network assurance", q: "Which TCP port does NETCONF over SSH use by default?", c: ["22", "443", "830", "8080"], a: 2, why: "NETCONF over SSH listens on 830; RESTCONF uses HTTPS on 443." },
   { id: "en09", obj: "6.5", cert: "encor", domain: "Automation and artificial intelligence", q: "A REST API call creates a new object successfully. Which HTTP status code is expected?", c: ["200 OK", "201 Created", "204 No Content", "401 Unauthorized"], a: 1, why: "201 means the request created a resource; 401 means authentication is missing or invalid." },
-  { id: "sp10", obj: "4.5", cert: "secplus", domain: "Security operations", q: "A help desk technician can reset student passwords but not change staff accounts. Which principle is applied?", c: ["Separation of duties", "Least privilege", "Defense in depth", "Non-repudiation"], a: 1, why: "Least privilege grants only the access needed for the job." },
-  { id: "sp11", obj: "2.2", cert: "secplus", domain: "Threats, vulnerabilities, and attacks", q: "Staff receive email from a lookalike domain that swaps a letter in the district's name. What is this technique?", c: ["Typosquatting", "Pharming", "Whaling", "Watering hole"], a: 0, why: "Typosquatting relies on domains that look like the real one at a glance." },
+  { id: "sp10", obj: "1.1", cert: "secplus", domain: "General security concepts", q: "A help desk technician can reset student passwords but not change staff accounts. Which principle is applied?", c: ["Separation of duties", "Least privilege", "Defense in depth", "Non-repudiation"], a: 1, why: "Least privilege grants only the access needed for the job." },
+  { id: "sp11", obj: "2.5", cert: "secplus", domain: "Threats, vulnerabilities, and attacks", q: "Staff receive email from a lookalike domain that swaps a letter in the district's name. What is this technique?", c: ["Typosquatting", "Pharming", "Whaling", "Watering hole"], a: 0, why: "Typosquatting relies on domains that look like the real one at a glance." },
   { id: "sp12", obj: "4.6", cert: "secplus", domain: "Security operations", q: "What does a SOAR platform add to a security operations team?", c: ["Encrypted backups", "Automated, repeatable response playbooks", "Physical access control", "Wireless site surveys"], a: 1, why: "Security orchestration, automation and response runs playbooks across tools." },
   { id: "sp13", obj: "5.3", cert: "secplus", domain: "Security program management and oversight", q: "Which document sets the minimum service levels a vendor must meet?", c: ["NDA", "SLA", "MOU", "AUP"], a: 1, why: "A service level agreement defines measurable commitments such as uptime and response times." }
 ]);
