@@ -10,7 +10,7 @@
   const lessonTitle = (id) => { const r = CL.lessonRef(id); return r ? r.l.title : id; };
   const lessonLink = (id, certPath) => { const r = CL.lessonRef(id); const shared = r && certPath && r.path.id !== certPath.id; return h("a", { href: "#lesson-" + id }, lessonTitle(id), shared ? h("span", { class: "small muted" }, ` (${r.path.short || r.path.title} path)`) : null); };
   const labLink = (id) => { const l = CL.labById(id); return h("a", { href: "#lab-" + id }, l ? l.title : id); };
-  const tryLink = (ref) => { const [lid, tid] = ref.split("/"); const r = CL.lessonRef(lid); const t = r && r.l.tries && r.l.tries[tid]; return h("a", { href: "#lesson-" + lid }, t ? t.goal || tid : ref); };
+  const tryLink = (ref) => { const [lid, tid] = ref.split("/"); const r = CL.lessonRef(lid); const t = r && ((r.l.tries || {})[tid] || (r.l.drills || {})[tid]); return h("a", { href: "#lesson-" + lid }, t ? (t.rounds ? `Drill: ${t.title}` : t.goal || tid) : ref); };
   const list = (label, items) => items.length ? h("div", { class: "cov-line" }, h("span", { class: "k" }, label), h("span", { class: "v" }, ...items.flatMap((x, i) => (i ? [", ", x] : [x])))) : null;
 
   function measures(s, big) {
@@ -56,7 +56,7 @@
     if (legacy.length) view.append(h("section", { class: "card stack" }, CL.cardHead("Legacy and beyond the blueprint", "orange", "warn"),
       h("p", { class: "small muted" }, "Topics an older version tested, or that the current skills list dropped. Their lessons and questions stay available but never count toward coverage."),
       h("div", { class: "cov-objs" }, ...legacy.map((r) => h("div", { class: "cov-obj legacy" }, h("div", { class: "cov-sum" }, h("span", { class: "oid" }, r.id), h("span", { class: "lbl" }, r.label), h("span", { class: "badges" }, badge("na", `${r.questions.length} ${r.questions.length === 1 ? "question" : "questions"}`))),
-        h("div", { class: "cov-body" }, list("Lessons", r.lessons.map((x) => lessonLink(x, path))), list("Partial", r.partial.map((x) => lessonLink(x, path))), list("Labs", r.labs.map(labLink)), list("Try it", r.tries.map(tryLink))))))));
+        h("div", { class: "cov-body" }, list("Lessons", r.lessons.map((x) => lessonLink(x, path))), list("Partial", r.partial.map((x) => lessonLink(x, path))), list("Labs", r.labs.map(labLink)), list("Try it", r.tries.map(tryLink)), list("Drills", r.drills.map(tryLink))))))));
     if (cv.foundation.length) view.append(h("p", { class: "small muted" }, "Foundation lessons that support many objectives: ", ...cv.foundation.flatMap((x, i) => (i ? [", ", lessonLink(x, path)] : [lessonLink(x, path)]))));
     if (bp.notes && bp.notes.length) view.append(h("section", { class: "card stack" }, CL.cardHead("Notes on the blueprint", "gray", "info"), h("ul", { class: "small" }, ...bp.notes.map((n) => h("li", {}, n)))));
   }, { section: "coverage" });
@@ -73,14 +73,14 @@
     const qs = r.questionsOk ? badge("ok", qn) : badge(r.questions.length ? "part" : "no", qn);
     const body = h("div", { class: "cov-body" },
       list("Lessons", r.lessons.map((x) => lessonLink(x, path))), list("Partial", r.partial.map((x) => lessonLink(x, path))),
-      list("Labs", r.allLabs.map(labLink)), list("Try it", r.allTries.map(tryLink)),
+      list("Labs", r.allLabs.map(labLink)), list("Try it", r.allTries.map(tryLink)), list("Drills", r.allDrills.map(tryLink)),
       idLine("Questions", r.questions, r.questions.length ? h("button", { class: "btn sm", type: "button", onclick: () => CL.startPractice({ qids: r.questions, n: Math.min(20, r.questions.length), label: `Objective ${r.id}` }) }, "Practice these") : null),
       idLine("Flashcards", r.cards, r.cards.length && path ? h("a", { class: "btn sm", href: "#review-" + path.id }, "Open the deck") : null),
       r.gap ? h("div", { class: "cov-line" }, h("span", { class: "k" }, "Gap"), h("span", { class: "v" }, r.gap)) : null,
       r.subs.length ? h("div", { class: "cov-subs" }, ...r.subs.map((sb) => h("div", { class: "cov-sub" },
         h("div", { class: "cov-sum" }, h("span", { class: "oid" }, sb.id), h("span", { class: "lbl" }, sb.label), h("span", { class: "badges" }, sb.lessonOk ? badge("ok", "Lesson") : sb.partial.length ? badge("part", "Partial") : badge("no", "No lesson"), sb.questions.length ? badge("na", `${sb.questions.length} ${sb.questions.length === 1 ? "question" : "questions"}`) : null)),
         list("Lessons", sb.lessons.map((x) => lessonLink(x, path))), list("Partial", sb.partial.map((x) => lessonLink(x, path))),
-        list("Labs", sb.labs.map(labLink)), list("Try it", sb.tries.map(tryLink)), idLine("Questions", sb.questions), idLine("Flashcards", sb.cards),
+        list("Labs", sb.labs.map(labLink)), list("Try it", sb.tries.map(tryLink)), list("Drills", sb.drills.map(tryLink)), idLine("Questions", sb.questions), idLine("Flashcards", sb.cards),
         sb.gap ? h("div", { class: "cov-line" }, h("span", { class: "k" }, "Gap"), h("span", { class: "v" }, sb.gap)) : null))) : null);
     return h("details", { class: "cov-obj" }, h("summary", { class: "cov-sum" }, h("span", { class: "oid" }, r.id), h("span", { class: "lbl" }, h("span", { class: "verb" }, r.verb), " ", r.label), h("span", { class: "badges" }, ls, hs, qs)), body);
   }

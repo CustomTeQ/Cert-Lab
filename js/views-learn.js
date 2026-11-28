@@ -92,10 +92,14 @@
     const terms = [];
     const main = h("article", { class: "stack", style: "gap:16px;min-width:0" },
       h("header", { class: "view-head" }, h("span", { class: "eyebrow" }, `${p.short} · Module ${p.modules.indexOf(mod) + 1}: ${mod.title}`), h("h1", {}, l.title), h("div", { class: "row small muted", style: "gap:14px" }, h("span", { class: "icon-text" }, icon("timer"), `${l.mins || 6} min`), h("span", { class: "icon-text" }, icon("layers"), l.domain || mod.domain), done ? h("span", { class: "pill current" }, "Completed") : null)));
-    const parts = String(l.body || "").split(/^\[\[try:([\w-]+)\]\]\s*$/m);
-    for (let i = 0; i < parts.length; i++) {
-      if (i % 2 === 0) { if (parts[i].trim()) main.append(CL.mdEl(parts[i])); continue; }
-      const t = (l.tries || {})[parts[i]]; if (t) main.append(tryBlock(id, parts[i], t, terms));
+    // [[try:id]] embeds a terminal exercise; [[drill:id]] embeds an identification drill (pick the tool, part or cause).
+    const parts = String(l.body || "").split(/^\[\[(try|drill):([\w-]+)\]\]\s*$/m);
+    for (let i = 0; i < parts.length; i += 3) {
+      if (parts[i].trim()) main.append(CL.mdEl(parts[i]));
+      if (i + 2 >= parts.length) break;
+      const kind = parts[i + 1], key = parts[i + 2];
+      if (kind === "try") { const t = (l.tries || {})[key]; if (t) main.append(tryBlock(id, key, t, terms)); }
+      else { const d = (l.drills || {})[key]; if (d) main.append(CL.drillBlock(id, key, d)); }
     }
     if (l.quiz && l.quiz.length) main.append(quickCheck(id, l.quiz));
     const finishBtn = h("button", { class: "btn primary", type: "button", onclick: () => { const first = CL.lessonDone(id); if (first) CL.toast("Lesson complete · +10 points"); if (next) CL.go(CL.itemHref(next)); else CL.go("path-" + p.id); } }, done ? (next ? "Next" : "Back to the path") : next ? "Finish and continue" : "Finish the path");
@@ -105,6 +109,38 @@
     view.append(h("div", { class: "lesson-wrap" }, main, side));
     return () => terms.forEach((t) => t && t.destroy());
   }, { section: "paths" });
+
+  // Identification drill: one round at a time, each with a prompt, an optional picture and choices that may be pictures
+  // (keys of CL.art). A wrong pick explains and lets the learner try again; finishing every round completes the drill.
+  CL.drillBlock = function (lessonId, did, d) {
+    const key = lessonId + ":" + did; let done = !!CL.state.tries[key]; let r = 0; let misses = 0;
+    const dot = h("span", { class: "dot" + (done ? " done" : "") }, done ? icon("tick") : icon("target"));
+    const status = h("span", { class: "small muted", style: "margin-left:auto" }, done ? "Done" : `${d.rounds.length} rounds`);
+    const box = h("div", { class: "tryit drill" + (done ? " done" : ""), "data-drill": key }, h("div", { class: "goal" }, dot, h("div", { class: "stack", style: "gap:2px;min-width:0" }, h("strong", {}, d.title || "Identify it"), h("span", {}, d.goal)), status));
+    const stage = h("div", { class: "drill-stage stack" }); box.append(stage);
+    const art = (k) => (CL.art || {})[k];
+    function show() {
+      if (r >= d.rounds.length) {
+        if (!done) { done = true; CL.tryDone(key) && CL.toast("Drill complete · +5 points"); box.classList.add("done"); dot.classList.add("done"); dot.replaceChildren(icon("tick")); status.textContent = "Done"; }
+        stage.replaceChildren(h("p", { class: "small" }, `All ${d.rounds.length} rounds done${misses ? `, with ${misses} wrong pick${misses === 1 ? "" : "s"} on the way` : " on the first try"}.`), h("div", {}, h("button", { class: "btn sm", type: "button", onclick: () => { r = 0; misses = 0; show(); } }, icon("refresh"), "Run it again")));
+        return;
+      }
+      const q = d.rounds[r]; const why = h("div", { class: "explain", hidden: true });
+      const pic = q.art && art(q.art) ? h("div", { class: "drill-art", role: "img", "aria-label": q.alt || "Picture for this round", html: art(q.art).svg }) : null;
+      const pictureChoices = q.c.every((c) => art(c));
+      const choices = h("div", { class: "choices" + (pictureChoices ? " drill-pics" : "") }, ...q.c.map((c, ci) => {
+        const a = art(c);
+        return h("button", { class: "choice", type: "button", "data-ci": String(ci), onclick: (e) => pick(ci, e.currentTarget) }, pictureChoices ? h("span", { class: "pic", html: a.svg, "aria-hidden": "true" }) : h("span", { class: "letter" }, "ABCDEF"[ci]), h("span", {}, a ? a.name : c));
+      }));
+      function pick(ci, btn) {
+        if (ci === q.a) { [...choices.children].forEach((b) => (b.disabled = true)); btn.classList.add("correct"); why.hidden = false; why.replaceChildren(h("strong", {}, "Right. "), h("span", { html: CL.inline(q.why || "") }), " ", h("button", { class: "btn sm primary", type: "button", onclick: () => { r++; show(); } }, r + 1 < d.rounds.length ? "Next round" : "Finish")); }
+        else { misses++; btn.classList.add("wrong"); btn.disabled = true; why.hidden = false; why.replaceChildren(h("strong", {}, "Not that one. "), h("span", { html: CL.inline(q.hint || "Look again at the clue and try another choice.") })); }
+      }
+      stage.replaceChildren(h("div", { class: "small muted" }, `Round ${r + 1} of ${d.rounds.length}`), pic, h("div", { class: "q", html: CL.inline(q.q) }), choices, why);
+    }
+    show();
+    return box;
+  };
 
   function tryBlock(lessonId, tid, t, terms) {
     const key = lessonId + ":" + tid; let done = !!CL.state.tries[key];

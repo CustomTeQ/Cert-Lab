@@ -785,3 +785,15 @@ details.cov-obj[open] > .cov-sum .lbl { font-weight: 600; }
   .cov-line { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .cov-sum .oid { min-width: 0; }
 }
+
+/* Objective chips on lesson headings and exam-trap notes */
+.obj-chip { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: var(--t-cap); font-weight: 600; letter-spacing: 0; vertical-align: middle; background: var(--fill); color: var(--fg-muted); font-family: var(--f-mono, ui-monospace, monospace); }
+.callout .k .obj-chip { margin-left: 8px; }
+
+/* Identification drills */
+.drill-stage { gap: 10px; }
+.drill-art { width: min(260px, 100%); color: var(--fg); background: var(--surface-2); border-radius: var(--r); padding: 10px; box-shadow: inset 0 0 0 0.5px var(--line); }
+.drill-art svg, .choices.drill-pics .pic svg { width: 100%; height: auto; display: block; }
+.choices.drill-pics { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.choices.drill-pics .choice { display: flex; flex-direction: column; align-items: stretch; gap: 6px; text-align: center; padding: 10px; }
+.choices.drill-pics .pic { display: block; color: var(--fg); }

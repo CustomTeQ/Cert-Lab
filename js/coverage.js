@@ -32,19 +32,24 @@
       let ok;
       if (kind === "lesson") ok = !!LI[id];
       else if (kind === "lab") ok = !!labs[id];
-      else { const [lid, tid] = id.split("/"); ok = !!(LI[lid] && LI[lid].l.tries && LI[lid].l.tries[tid]); }
+      else { const [lid, tid] = id.split("/"); ok = !!(LI[lid] && ((LI[lid].l.tries || {})[tid] || (LI[lid].l.drills || {})[tid])); }
       if (!ok) missing.push(`${certId} ${kind} ${id}`);
       return ok;
     });
     // Labs and tries may also carry their own obj tags; they join the matrix automatically.
     const forCert = (x) => !x.cert || x.cert === certId;
     const taggedLabs = (id, exact) => Object.values(labs).filter((l) => l.path === (path && path.id) && forCert(l) && (l.obj || []).some((t) => tagMatches(t, id, exact))).map((l) => l.id);
-    const taggedTries = (id, exact) => Object.values(LI).filter((x) => x.path === path && forCert(x.l)).flatMap((x) => Object.entries(x.l.tries || {}).filter(([, t]) => forCert(t) && (t.obj || []).some((o) => tagMatches(o, id, exact))).map(([tid]) => `${x.id}/${tid}`));
+    // Try it exercises (a simulated terminal with a goal check) count as hands-on practice. Drills (identification rounds)
+    // are listed too, but they do not satisfy the hands-on rule for configure, troubleshoot and diagnose objectives.
+    const tagged = (key) => (id, exact) => Object.values(LI).filter((x) => x.path === path && forCert(x.l)).flatMap((x) => Object.entries(x.l[key] || {}).filter(([, t]) => forCert(t) && (t.obj || []).some((o) => tagMatches(o, id, exact))).map(([tid]) => `${x.id}/${tid}`));
+    const taggedTries = tagged("tries"), taggedDrills = tagged("drills");
+    // Lessons list the objectives they teach in covers, so the matrix needs no hand-kept lesson list for them.
+    const taggedLessons = (id, exact) => Object.values(LI).filter((x) => x.path === path && forCert(x.l) && (x.l.covers || []).some((o) => tagMatches(o, id, exact))).map((x) => x.id);
     const cell = (id, exact) => {
       const e = map[id] || {};
       return {
-        lessons: pick(e.lessons, "lesson"), partial: pick(e.partial, "lesson"),
-        tries: uniq([...pick(e.tries, "try"), ...taggedTries(id, exact)]), labs: uniq([...pick(e.labs, "lab"), ...taggedLabs(id, exact)]),
+        lessons: uniq([...pick(e.lessons, "lesson"), ...taggedLessons(id, exact)]), partial: pick(e.partial, "lesson"),
+        tries: uniq([...pick(e.tries, "try"), ...taggedTries(id, exact)]), drills: taggedDrills(id, exact), labs: uniq([...pick(e.labs, "lab"), ...taggedLabs(id, exact)]),
         questions: qs.filter((q) => tagMatches(q.obj, id, exact)).map((q) => q.id),
         cards: cards.filter((c) => tagMatches(c.obj, id, exact)).map((c) => c.id),
         gap: e.gap || ""
@@ -55,7 +60,7 @@
       r.subs = (subs || []).map(([sid, sverb, slabel]) => Object.assign({ id: sid, verb: sverb || verb, label: slabel }, cell(sid, true)));
       r.subs.forEach((s) => { s.lessonOk = s.lessons.length > 0; s.practiced = s.labs.length + s.tries.length > 0; });
       r.handsOn = HANDS_ON.test(verb) || r.subs.some((s) => HANDS_ON.test(s.verb));
-      r.allLabs = uniq([...r.labs, ...r.subs.flatMap((s) => s.labs)]); r.allTries = uniq([...r.tries, ...r.subs.flatMap((s) => s.tries)]);
+      r.allLabs = uniq([...r.labs, ...r.subs.flatMap((s) => s.labs)]); r.allTries = uniq([...r.tries, ...r.subs.flatMap((s) => s.tries)]); r.allDrills = uniq([...r.drills, ...r.subs.flatMap((s) => s.drills)]);
       r.allLessons = uniq([...r.lessons, ...r.subs.flatMap((s) => s.lessons)]);
       r.lessonOk = r.subs.length ? r.subs.every((s) => s.lessonOk) : r.lessons.length > 0;
       r.lessonPartial = !r.lessonOk && (r.allLessons.length > 0 || r.partial.length > 0 || r.subs.some((s) => s.partial.length));

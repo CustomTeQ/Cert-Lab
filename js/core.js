@@ -188,6 +188,11 @@
       .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|#[A-Za-z0-9-]+)\)/g, (m, txt, url) => url.startsWith("#") ? `<a href="${url}">${txt}</a>` : `<a href="${url}" target="_blank" rel="noopener">${txt}</a>`);
     return t.replace(/\u0000(\d+)\u0000/g, (m, i) => `<code>${codes[+i]}</code>`);
   }
+  // Lesson sections and exam-trap notes can name the official objectives they teach: "## Spine and leaf [1.6b]" or
+  // "!exam[1.6b]: ...". The ids render as small chips and let tools/depthcheck.js verify the depth rule.
+  const OBJ_TAG = /\s*\[((?:\d+\.\d+[a-z]?)(?:\s*,\s*\d+\.\d+[a-z]?)*)\]\s*$/;
+  const objChips = (ids) => ids.split(/\s*,\s*/).map((x) => ` <span class="obj-chip" title="Official objective ${esc(x)}">${esc(x)}</span>`).join("");
+  CL.OBJ_TAG = OBJ_TAG;
   const CALLOUT = { exam: ["blue", "target", "On the exam"], work: ["green", "briefcase", "At work"], tip: ["indigo", "bulb", "Tip"], warn: ["orange", "warn", "Watch out"], note: ["gray", "info", "Note"] };
   function md(src) {
     const raw = String(src || "").replace(/\r/g, "").replace(/\t/g, "  ").split("\n");
@@ -201,13 +206,13 @@
       let m = line.match(/^(```|~~~)\s*([\w-]*)\s*$/);
       if (m) { const fence = m[1]; m = [m[0], m[2]]; const buf = []; i++; while (i < L.length && L[i].trim() !== fence) buf.push(L[i++]); i++; out.push(`<pre class="code" data-lang="${esc(m[1])}">${esc(buf.join("\n"))}</pre>`); continue; }
       m = line.match(/^(#{2,4})\s+(.+)$/);
-      if (m) { const lv = m[1].length + 1; out.push(`<h${lv}>${inline(m[2])}</h${lv}>`); i++; continue; }
-      m = line.match(/^!(exam|work|tip|warn|note)\s*:?\s*(.*)$/);
+      if (m) { const lv = m[1].length + 1; const t = m[2].match(OBJ_TAG); const text = t ? m[2].slice(0, t.index) : m[2]; out.push(`<h${lv}>${inline(text)}${t ? objChips(t[1]) : ""}</h${lv}>`); i++; continue; }
+      m = line.match(/^!(exam|work|tip|warn|note)(?:\[([^\]]+)\])?\s*:?\s*(.*)$/);
       if (m) {
-        const buf = [m[2]]; i++;
+        const buf = [m[3]]; i++;
         while (i < L.length && L[i].trim() && !isBlockStart(L[i])) buf.push(L[i++].trim());
-        const [c, ic, label] = CALLOUT[m[1]];
-        out.push(`<div class="callout ${m[1]}"><span class="tile sm t-${c}" aria-hidden="true">${svg(ic)}</span><div><strong class="k">${label}</strong>${inline(buf.join(" "))}</div></div>`);
+        const [c, ic, label0] = CALLOUT[m[1]]; const label = m[1] === "exam" && m[2] ? "Exam trap" : label0;
+        out.push(`<div class="callout ${m[1]}"><span class="tile sm t-${c}" aria-hidden="true">${svg(ic)}</span><div><strong class="k">${label}${m[2] ? objChips(m[2]) : ""}</strong>${inline(buf.join(" "))}</div></div>`);
         continue;
       }
       if (/^\s*\|/.test(line)) {
