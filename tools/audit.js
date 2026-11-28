@@ -14,7 +14,7 @@ const ctx = load(root, files); const CL = ctx.CL;
 // never end up smaller than it was when the pass started (the counts on main, commit 055780f).
 const PRIORITY = { netplus: 300, aplus: 150, 'aplus-core2': 150, ccna: 300 };
 // Priority certs whose bank work is finished: from here on the minimum is enforced, not just reported.
-const FINISHED = ['ccna'];
+const FINISHED = ['ccna', 'netplus'];
 const START = { aplus: 8, netplus: 27, secplus: 10, serverplus: 4, 'ccst-it': 4, 'ccst-net': 4, ccna: 31, clf: 5, saa: 5, soa: 5, 'md-102': 25, 'az-802': 32, 'az-900': 4, 'sc-900': 4, 'az-104': 4, 'sc-300': 4, 'gws-assoc': 4, itil4: 4, encor: 9 };
 const FULL = Object.keys(PRIORITY); const MIN = (id) => PRIORITY[id] || START[id] || 0; const DRIFT = 3; const SCEN = 40;
 const out = { generated: new Date().toISOString().slice(0, 10), certs: [], paths: [], totals: {} };
