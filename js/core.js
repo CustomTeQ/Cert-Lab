@@ -243,7 +243,7 @@
   const KEY = "cl.state.v1";
   const blank = () => ({
     v: 1, created: new Date().toISOString(), profile: { name: "" },
-    answers: {}, sessions: [], lessons: {}, tries: {}, quizzes: {}, labs: {}, cards: {}, exams: [],
+    answers: {}, sessions: [], lessons: {}, tries: {}, quizzes: {}, labs: {}, cards: {}, exams: [], examCycle: {},
     points: { total: 0, byDay: {}, cat: {}, log: [] }, streak: { last: null, count: 0, best: 0 },
     awards: {}, ladder: {}, plans: {}, challenge: {}, prefs: { newCards: 20 }
   });

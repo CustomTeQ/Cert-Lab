@@ -388,6 +388,29 @@ window.CL.data.catalog = [
    "Week 3: Core 1 troubleshooting methodology; practice daily.",
    "Week 4-5: Core 2 Windows 11 tools, control panel vs Settings, command line.",
    "Week 6: Core 2 security and malware removal steps, then full practice exams."
+  ],
+  "parts": [
+   {
+    "id": "core1",
+    "name": "Core 1 (220-1201)",
+    "domains": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "id": "core2",
+    "name": "Core 2 (220-1202)",
+    "domains": [
+     5,
+     6,
+     7,
+     8
+    ]
+   }
   ]
  },
  {

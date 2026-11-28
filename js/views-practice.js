@@ -41,18 +41,46 @@
   }, { section: "review" });
 
   // ---------- question helpers ----------
+  // Question formats: single (c, a), multi (c, a: [indexes]), match (pairs: [[left, right]], optional extra: [rights]),
+  // order (items in the right order). Any format may carry an exhibit (monospaced text shown above the question).
   const qsFor = (cert) => CL.data.questions.filter((q) => cert === "all" || q.cert === cert);
   const certName = (id) => { const c = CL.certById(id); return c ? `${c.vendor} ${c.name}` : id; };
+  const isLegacy = CL.isLegacyQ; const seeded = CL.seededOrder;
+  const rightsOf = (q) => q.pairs.map((pr) => pr[1]).concat(q.extra || []);
   function tally(q, ok) { const a = (CL.state.answers[q.id] = CL.state.answers[q.id] || { c: 0, w: 0 }); a.cert = q.cert; a.domain = q.domain; if (ok) a.c++; else a.w++; a.last = new Date().toISOString(); }
   function questionCard(q, o) {
-    // o: { picked, reveal, onPick }
-    const choices = h("div", { class: "choices", role: "group", "aria-label": "Answer choices" }, ...q.c.map((c, ci) => {
-      const b = h("button", { class: "choice" + (o.picked === ci ? " picked" : ""), type: "button", onclick: () => o.onPick && o.onPick(ci) }, h("span", { class: "letter" }, "ABCDEF"[ci]), h("span", { html: CL.inline(c) }));
-      if (o.reveal) { b.disabled = true; if (ci === q.a) b.classList.add("correct"); else if (ci === o.picked) b.classList.add("wrong"); }
-      return b;
-    }));
-    return h("div", { class: "q-card stack" }, h("div", { class: "small muted" }, `${certName(q.cert)} · ${q.domain}`), h("div", { class: "q", html: CL.inline(q.q) }), choices,
-      o.reveal ? h("div", { class: "explain" }, h("strong", {}, o.picked === q.a ? "Correct. " : o.picked == null ? "Not answered. " : "Not quite. "), h("span", { html: CL.inline(q.why || "") })) : null);
+    // o: { picked, reveal, onPick(pick), onCheck() } onCheck shows a Check answer button for formats that need one
+    const t = CL.qType(q); const picked = o.picked; const rev = !!o.reveal; let body;
+    if (t === "single" || t === "multi") {
+      const sel = t === "multi" ? (Array.isArray(picked) ? picked : []) : null;
+      const want = t === "multi" ? q.a : [q.a];
+      body = h("div", { class: "choices" + (t === "multi" ? " multi" : ""), role: "group", "aria-label": t === "multi" ? "Answer choices, select all that apply" : "Answer choices" }, ...q.c.map((c, ci) => {
+        const on = t === "multi" ? sel.includes(ci) : picked === ci;
+        const b = h("button", { class: "choice" + (on ? " picked" : ""), type: "button", "aria-pressed": t === "multi" ? String(on) : null, onclick: () => { if (!o.onPick) return; if (t === "multi") o.onPick(on ? sel.filter((x) => x !== ci) : sel.concat(ci).sort((x, y) => x - y)); else o.onPick(ci); } }, h("span", { class: "letter" }, t === "multi" ? (on ? "✓" : "") : "ABCDEF"[ci]), h("span", { html: CL.inline(c) }));
+        if (rev) { b.disabled = true; if (want.includes(ci)) b.classList.add("correct"); else if (on) b.classList.add("wrong"); }
+        return b;
+      }));
+    } else if (t === "match") {
+      const rights = rightsOf(q); const order = seeded(rights.length, q.id + "r"); const cur = Array.isArray(picked) ? picked : q.pairs.map(() => null);
+      body = h("div", { class: "match-grid", role: "group", "aria-label": "Match each item" }, ...q.pairs.map(([left, right], i) => {
+        const selEl = h("select", { "aria-label": `Match for ${left}`, disabled: rev || !o.onPick ? true : null, onchange: () => { const next = cur.slice(); next[i] = selEl.value === "" ? null : +selEl.value; o.onPick(next); } }, h("option", { value: "" }, "Choose"), ...order.map((ri) => h("option", { value: String(ri), selected: cur[i] === ri ? true : null }, rights[ri])));
+        const ok = cur[i] === i;
+        return h("div", { class: "match-row" + (rev ? (ok ? " right" : " wrong") : "") }, h("span", { class: "left", html: CL.inline(left) }), selEl, rev && !ok ? h("span", { class: "fix small" }, "Answer: ", h("span", { html: CL.inline(right) })) : null);
+      }));
+    } else {
+      const cur = Array.isArray(picked) && picked.length === q.items.length ? picked : seeded(q.items.length, q.id + "o");
+      const move = (k, d) => { const next = cur.slice(); const j = k + d; if (j < 0 || j >= next.length) return; [next[k], next[j]] = [next[j], next[k]]; o.onPick(next); };
+      body = h("ol", { class: "order-list", "aria-label": "Put the items in order" }, ...cur.map((ii, k) => h("li", { class: "order-row" + (rev ? (ii === k ? " right" : " wrong") : "") }, h("span", { class: "num" }, String(k + 1)), h("span", { class: "txt", html: CL.inline(q.items[ii]) }),
+        rev ? (ii !== k ? h("span", { class: "fix small" }, `Should be step ${ii + 1}`) : null) : h("span", { class: "moves" }, h("button", { type: "button", class: "btn sm icon-only", "aria-label": `Move ${q.items[ii]} up`, disabled: k === 0 || !o.onPick ? true : null, onclick: () => move(k, -1) }, "↑"), h("button", { type: "button", class: "btn sm icon-only", "aria-label": `Move ${q.items[ii]} down`, disabled: k === cur.length - 1 || !o.onPick ? true : null, onclick: () => move(k, 1) }, "↓")))));
+      if (!rev && o.onPick && !Array.isArray(picked)) body = h("div", { class: "stack", style: "gap:8px" }, body, h("div", {}, h("button", { class: "btn sm", type: "button", onclick: () => o.onPick(cur.slice()) }, "Keep this order")));
+    }
+    const hint = t === "multi" ? `Select ${q.a.length}.` : t === "match" ? "Pick the match for each item." : t === "order" ? "Use the arrows to put the steps in order." : null;
+    const ok = CL.isCorrect(q, picked); const answered = CL.isAnswered(q, picked);
+    return h("div", { class: "q-card stack" }, h("div", { class: "small muted" }, `${certName(q.cert)} · ${q.domain}${q.obj && !isLegacy(q) ? ` · objective ${q.obj}` : isLegacy(q) ? " · legacy topic" : ""}`),
+      q.exhibit ? h("figure", { class: "exhibit" }, h("figcaption", { class: "small muted" }, q.exhibitTitle || "Exhibit"), h("pre", {}, q.exhibit)) : null,
+      h("div", { class: "q", html: CL.inline(q.q) }), hint && !rev ? h("div", { class: "small muted" }, hint) : null, body,
+      !rev && o.onCheck && t !== "single" ? h("div", {}, h("button", { class: "btn primary", type: "button", disabled: answered ? null : true, onclick: o.onCheck }, "Check answer")) : null,
+      rev ? h("div", { class: "explain" }, h("strong", {}, ok ? "Correct. " : !answered ? "Not answered. " : "Not quite. "), h("span", { html: CL.inline(q.why || "") })) : null);
   }
 
   // ---------- practice ----------
@@ -62,7 +90,7 @@
     if (o.domain) pool = pool.filter((q) => q.domain === o.domain);
     const list = CL.shuffle(pool).slice(0, o.n || 10);
     if (!list.length) { CL.toast("No questions match those choices yet."); return; }
-    PR = { list, i: 0, picks: {}, mode: o.mode || "study", label: o.label || (o.cert && o.cert !== "all" ? certName(o.cert) : "Mixed practice"), t0: Date.now() };
+    PR = { list, i: 0, picks: {}, done: {}, mode: o.mode || "study", label: o.label || (o.cert && o.cert !== "all" ? certName(o.cert) : "Mixed practice"), t0: Date.now() };
     CL.go("practice-run");
   };
   CL.route(/^practice$/, (view) => {
@@ -86,17 +114,25 @@
   }, { section: "practice" });
   CL.route(/^practice-run$/, (view) => {
     if (!PR) { CL.go("practice"); return; }
-    const q = PR.list[PR.i]; const picked = PR.picks[PR.i]; const reveal = picked != null;
+    const q = PR.list[PR.i]; const t = CL.qType(q); const picked = PR.picks[PR.i]; const reveal = !!PR.done[PR.i];
+    const next = () => { if (PR.i + 1 < PR.list.length) { PR.i++; CL.rerender(); } else CL.go("practice-done"); };
+    const finalize = () => { if (PR.done[PR.i]) return; PR.done[PR.i] = true; CL.recordAnswer(q, CL.isCorrect(q, PR.picks[PR.i])); CL.rerender(); };
     view.append(h("div", { class: "row between" }, h("span", { class: "eyebrow" }, PR.label), h("span", { class: "small muted" }, `${PR.i + 1} of ${PR.list.length}`)), h("div", { class: "progress-line" }, h("span", { style: `width:${Math.round((100 * PR.i) / PR.list.length)}%` })));
     view.append(h("h1", { class: "sr-only", style: "position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" }, "Practice question"));
-    view.append(questionCard(q, { picked, reveal, onPick: (ci) => { if (PR.picks[PR.i] != null) return; PR.picks[PR.i] = ci; CL.recordAnswer(q, ci === q.a); CL.rerender(); } }));
-    view.append(h("div", { class: "row between" }, h("a", { class: "btn", href: "#practice" }, "Stop"), reveal ? h("button", { class: "btn primary", type: "button", onclick: () => { if (PR.i + 1 < PR.list.length) { PR.i++; CL.rerender(); } else CL.go("practice-done"); } }, PR.i + 1 < PR.list.length ? "Next question" : "See results") : h("span", { class: "small muted kbd-hint" }, "Keys 1 to 4 pick an answer")));
-    const onKey = (e) => { if (CL.typingInField()) return; if (!reveal && /^[1-6]$/.test(e.key) && +e.key <= q.c.length) { e.preventDefault(); PR.picks[PR.i] = +e.key - 1; CL.recordAnswer(q, +e.key - 1 === q.a); CL.rerender(); } else if (reveal && e.key === "Enter") { e.preventDefault(); if (PR.i + 1 < PR.list.length) { PR.i++; CL.rerender(); } else CL.go("practice-done"); } };
+    view.append(questionCard(q, { picked, reveal, onPick: reveal ? null : (p) => { PR.picks[PR.i] = p; if (t === "single") return finalize(); CL.rerender(); }, onCheck: finalize }));
+    view.append(h("div", { class: "row between" }, h("a", { class: "btn", href: "#practice" }, "Stop"), reveal ? h("button", { class: "btn primary", type: "button", onclick: next }, PR.i + 1 < PR.list.length ? "Next question" : "See results") : h("span", { class: "small muted kbd-hint" }, t === "single" ? "Keys 1 to 4 pick an answer" : t === "multi" ? "Keys 1 to 6 toggle a choice" : "")));
+    const onKey = (e) => {
+      if (CL.typingInField()) return;
+      if (!reveal && (t === "single" || t === "multi") && /^[1-6]$/.test(e.key) && +e.key <= q.c.length) {
+        e.preventDefault(); const ci = +e.key - 1;
+        if (t === "single") { PR.picks[PR.i] = ci; finalize(); } else { const cur = Array.isArray(picked) ? picked : []; PR.picks[PR.i] = cur.includes(ci) ? cur.filter((x) => x !== ci) : cur.concat(ci).sort((x, y) => x - y); CL.rerender(); }
+      } else if (e.key === "Enter") { e.preventDefault(); if (reveal) next(); else if (t !== "single" && CL.isAnswered(q, PR.picks[PR.i])) finalize(); }
+    };
     document.addEventListener("keydown", onKey); return () => document.removeEventListener("keydown", onKey);
   }, { section: "practice" });
   CL.route(/^practice-done$/, (view) => {
     if (!PR) { CL.go("practice"); return; }
-    const right = PR.list.filter((q, i) => PR.picks[i] === q.a).length; const pct = Math.round((100 * right) / PR.list.length);
+    const right = PR.list.filter((q, i) => CL.isCorrect(q, PR.picks[i])).length; const pct = Math.round((100 * right) / PR.list.length);
     CL.state.sessions.push({ date: CL.todayKey(), n: PR.list.length, correct: right, label: PR.label }); if (CL.state.sessions.length > 100) CL.state.sessions.shift(); CL.save();
     view.append(CL.head("Practice results", `${PR.label}: ${right} of ${PR.list.length} correct.`, "practice"));
     view.append(h("section", { class: "card summary" }, CL.bigRing(pct, 110, "correct"), h("div", { class: "stack" }, h("p", { class: "muted" }, pct >= 85 ? "Strong. Move on to the next module or try a timed simulation." : pct >= 65 ? "Getting there. Read the explanations below for the ones you missed." : "Go back to the lessons for these domains, then try again tomorrow; the gap helps it stick."), h("div", { class: "row" }, h("button", { class: "btn primary", type: "button", onclick: () => CL.startPractice({ qids: PR.list.map((q) => q.id), n: PR.list.length, label: PR.label }) }, "Same set again"), h("a", { class: "btn", href: "#practice" }, "Practice home")))));
@@ -140,85 +176,110 @@
     { id: "study", name: "Study mode", sub: "Untimed. See the answer after each question.", icon: "book", color: "blue" },
     { id: "quick", name: "Quick simulation", sub: "10 questions in 15 minutes, answers at the end.", icon: "bolt", color: "orange" },
     { id: "half", name: "Half length", sub: "Half the real count at the real pace.", icon: "timer", color: "purple" },
-    { id: "full", name: "Full length", sub: "The real count and time limit, as far as the bank allows.", icon: "trophy", color: "green" }
+    { id: "full", name: "Full length", sub: "The real count and time limit, with a new set of questions each time.", icon: "trophy", color: "green" }
   ];
-  const EXAM_FACTS = { ccna: [100, 120], encor: [100, 120], netplus: [90, 90], secplus: [90, 90], "az-802": [50, 120], "md-102": [50, 100], aplus: [90, 90], serverplus: [90, 90] };
-  function plan(cert, mode) {
-    const pool = qsFor(cert); const [count, mins] = EXAM_FACTS[cert] || [60, 90]; const pace = (mins * 60) / count;
-    if (mode === "quick") return { n: Math.min(10, pool.length), secs: Math.min(10, pool.length) * 90 };
-    if (mode === "half") { const n = Math.min(Math.round(count / 2), pool.length); return { n, secs: Math.round(n * pace) }; }
-    if (mode === "full") { const n = Math.min(count, pool.length); return { n, secs: Math.round(n * pace), full: n >= count }; }
-    return { n: Math.min(20, pool.length), secs: 0 };
+  const factsOf = CL.examFacts; const plan = CL.examPlan; const partsOf = CL.examParts;
+  function bankNote(cert, part, md, pl) {
+    if (!pl.pool) return "No simulator questions yet for this track.";
+    if (pl.n < pl.want) return `The bank has ${pl.pool} question${pl.pool === 1 ? "" : "s"}, fewer than the ${pl.want} this mode needs, so it uses all ${pl.pool}${pl.secs ? " at the real pace" : ""}.`;
+    if (md.id !== "full") return null;
+    const cy = CL.examCycleInfo(cert, part, "full"); const runs = Math.floor(cy.fresh / pl.n);
+    return pl.pool === pl.n ? `The bank has ${pl.pool} questions, the same as one full exam, so every full run uses all of them in a new order.`
+      : `Bank: ${pl.pool} questions. ${cy.fresh} not used yet in this cycle${runs ? `, enough for ${runs} more full run${runs === 1 ? "" : "s"} with no repeats` : ", so the next run finishes the cycle and starts reusing the oldest questions"}.`;
   }
   CL.examSetup = function (view, fixedCert) {
-    const certs = CL.data.catalog.filter((c) => qsFor(c.id).length >= 5);
+    const certs = CL.data.catalog.filter((c) => CL.simPool(c.id).length >= 5);
     let cert = fixedCert || CL.ls.get("cl.examCert", certs[0] ? certs[0].id : null); if (!certs.some((c) => c.id === cert)) cert = certs[0] && certs[0].id;
-    const sel = fixedCert ? null : h("select", { "aria-label": "Certification", onchange: () => { cert = sel.value; CL.ls.set("cl.examCert", cert); drawModes(); drawHist(); } }, ...certs.map((c) => h("option", { value: c.id, selected: c.id === cert || null }, `${c.vendor} ${c.name} (${qsFor(c.id).length} questions)`)));
-    const modes = h("div", { class: "mode-cards" }); const hist = h("div", {});
-    function drawModes() { modes.replaceChildren(...MODES.map((md) => { const pl = plan(cert, md.id); return h("button", { class: "card link mode-card stack", type: "button", onclick: () => CL.startExam(cert, md.id), disabled: !pl.n }, h("div", { class: "row", style: "gap:10px" }, tile(md.color, md.icon, "md"), h("strong", {}, md.name)), h("span", { class: "small muted" }, md.sub), h("span", { class: "small" }, pl.secs ? `${pl.n} questions · ${CL.fmtDuration(pl.secs)}` : `${pl.n} questions · no timer`)); })); }
+    let part = null; const pickPart = () => { const ps = partsOf(cert); part = ps ? CL.ls.get("cl.examPart." + cert, ps[0].id) : null; if (ps && !ps.some((x) => x.id === part)) part = ps[0].id; };
+    pickPart();
+    const sel = fixedCert ? null : h("select", { "aria-label": "Certification", onchange: () => { cert = sel.value; CL.ls.set("cl.examCert", cert); pickPart(); drawAll(); } }, ...certs.map((c) => h("option", { value: c.id, selected: c.id === cert || null }, `${c.vendor} ${c.name} (${CL.simPool(c.id).length} questions)`)));
+    const partBox = h("div", {}); const modes = h("div", { class: "mode-cards" }); const hist = h("div", {}); const facts = h("p", { class: "small muted" });
+    function drawPart() { const ps = partsOf(cert); partBox.replaceChildren(ps ? CL.segmented(ps.map((x) => [x.id, x.name]), part, (v) => { part = v; CL.ls.set("cl.examPart." + cert, v); drawModes(); drawHist(); }, "Which exam") : ""); }
+    function drawModes() {
+      modes.replaceChildren(...MODES.map((md) => { const pl = plan(cert, part, md.id); const note = bankNote(cert, part, md, pl);
+        return h("button", { class: "card link mode-card stack", type: "button", onclick: () => CL.startExam(cert, md.id, part), disabled: !pl.n }, h("div", { class: "row", style: "gap:10px" }, tile(md.color, md.icon, "md"), h("strong", {}, md.name)), h("span", { class: "small muted" }, md.sub), h("span", { class: "small" }, pl.secs ? `${pl.n} questions · ${CL.fmtDuration(pl.secs)}` : `${pl.n} questions · no timer`), note ? h("span", { class: "small bank-note" + (pl.n < pl.want || !pl.pool ? " short" : "") }, note) : null); }));
+      const [count, mins, why] = factsOf(cert); facts.textContent = `Full length here means ${count} questions in ${mins} minutes.${why ? " " + why : ""}`;
+    }
     function drawHist() {
-      const list = CL.state.exams.filter((e) => e.cert === cert).slice(-10);
+      const list = CL.state.exams.filter((e) => e.cert === cert && (!part || e.part === part)).slice(-10);
       if (!list.length) { hist.replaceChildren(h("p", { class: "small muted" }, "No simulations yet for this track.")); return; }
       const max = 100; const pts = list.map((e, i) => `${(i / Math.max(1, list.length - 1)) * 280 + 10},${70 - (e.pct / max) * 60}`).join(" ");
       hist.replaceChildren(h("div", { class: "trend", html: `<svg viewBox="0 0 300 80" role="img" aria-label="Scores of the last ${list.length} simulations"><line x1="10" x2="290" y1="${70 - 0.85 * 60}" y2="${70 - 0.85 * 60}" class="pass-line"/><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2.5"/>${list.map((e, i) => `<circle cx="${(i / Math.max(1, list.length - 1)) * 280 + 10}" cy="${70 - (e.pct / max) * 60}" r="3.5" fill="currentColor"><title>${e.pct}% on ${e.date}</title></circle>`).join("")}</svg>` }),
         h("div", { class: "small muted" }, `Last: ${list[list.length - 1].pct}% · Best: ${Math.max(...list.map((e) => e.pct))}% · Dashed line: 85%, a safe target before booking.`));
     }
+    const drawAll = () => { drawPart(); drawModes(); drawHist(); };
     if (!fixedCert) view.append(CL.head("Exam simulator", "Timed practice that feels like test day: a question palette, flags for review, no answers until you submit, and a domain-by-domain score report.", "exam"));
-    view.append(h("section", { class: "card stack" }, CL.cardHead("Choose a mode", "green", "timer", sel), modes, h("p", { class: "small muted" }, "Vendors do not publish passing percentages for every exam, and real exams include labs and simulations this bank cannot reproduce. Treat 85% here as a readiness signal, not a promise.")));
+    view.append(h("section", { class: "card stack" }, CL.cardHead("Choose a mode", "green", "timer", sel), partBox, modes, facts,
+      h("p", { class: "small muted" }, "Vendors do not publish passing percentages for every exam, and real exams include labs and simulations this bank cannot reproduce. Treat 85% here as a readiness signal, not a promise."),
+      h("p", { class: "small muted" }, "Each run follows the official domain weights. Questions with more than one part (choose two, matching, ordering) score only when every part is right.")));
     view.append(h("section", { class: "card stack" }, CL.cardHead("Your trend", "purple", "chart"), hist));
-    drawModes(); drawHist();
+    drawAll();
     if (CL.ls.get("cl.examRun", null)) view.prepend(h("div", { class: "notice new" }, "You have an exam in progress. ", h("a", { href: "#exam-run" }, "Resume it")));
   };
   CL.route(/^exam$/, (view) => CL.examSetup(view), { section: "exam" });
-  CL.startExam = function (cert, mode) {
-    const pl = plan(cert, mode); const qs = CL.shuffle(qsFor(cert)).slice(0, pl.n);
-    const run = { cert, mode, ids: qs.map((q) => q.id), picks: {}, flags: {}, i: 0, start: Date.now(), secs: pl.secs, full: !!pl.full };
+  CL.startExam = function (cert, mode, part) {
+    const ps = partsOf(cert); if (ps && !ps.some((x) => x.id === part)) part = CL.ls.get("cl.examPart." + cert, ps[0].id); if (!ps) part = null;
+    const pl = plan(cert, part, mode); if (!pl.n) { CL.toast("This track has no simulator questions yet."); return; }
+    const qs = CL.drawExamRun(cert, part, mode, pl.n);
+    const run = { cert, part, mode, ids: qs.map((q) => q.id), picks: {}, flags: {}, checked: {}, i: 0, start: Date.now(), secs: pl.secs, full: !!pl.full };
     CL.ls.set("cl.examRun", run); CL.go("exam-run");
   };
+  const partName = (cert, part) => { const ps = partsOf(cert); const pt = ps && ps.find((x) => x.id === part); return pt ? pt.name : ""; };
   CL.route(/^exam-run$/, (view) => {
     const run = CL.ls.get("cl.examRun", null); if (!run) { CL.go("exam"); return; }
+    run.checked = run.checked || {};
     const qs = run.ids.map((id) => CL.data.questions.find((q) => q.id === id)).filter(Boolean);
     const study = run.mode === "study"; const save = () => CL.ls.set("cl.examRun", run);
     const clockEl = h("span", { class: "clock" });
     const left = () => run.secs ? Math.max(0, run.secs - Math.floor((Date.now() - run.start) / 1000)) : null;
     const tick = () => { const l = left(); if (l == null) { clockEl.textContent = CL.clock((Date.now() - run.start) / 1000); return; } clockEl.textContent = CL.clock(l); clockEl.classList.toggle("low", l < 300); if (l <= 0) submit(true); };
     const palette = h("div", { class: "palette", role: "group", "aria-label": "Questions" });
-    const qBox = h("div", {});
-    function drawPalette() { palette.replaceChildren(...qs.map((q, i) => h("button", { type: "button", class: [run.picks[i] != null ? "answered" : "", run.flags[i] ? "flagged" : "", i === run.i ? "current" : "", study && run.picks[i] != null ? (run.picks[i] === q.a ? "right" : "wrong") : ""].join(" "), "aria-label": `Question ${i + 1}${run.picks[i] != null ? ", answered" : ""}${run.flags[i] ? ", flagged" : ""}`, onclick: () => { run.i = i; save(); draw(); } }, String(i + 1)))); }
+    const qBox = h("div", { class: "stack" });
+    const answered = (i) => CL.isAnswered(qs[i], run.picks[i]);
+    function drawPalette() { palette.replaceChildren(...qs.map((q, i) => h("button", { type: "button", class: [answered(i) ? "answered" : "", run.flags[i] ? "flagged" : "", i === run.i ? "current" : "", study && run.checked[i] ? (CL.isCorrect(q, run.picks[i]) ? "right" : "wrong") : ""].join(" "), "aria-label": `Question ${i + 1}${answered(i) ? ", answered" : ""}${run.flags[i] ? ", flagged" : ""}`, "aria-current": i === run.i ? "true" : null, onclick: () => { run.i = i; save(); draw(); } }, String(i + 1)))); }
+    const setPick = (p) => { const q = qs[run.i]; if (study && run.checked[run.i]) return; run.picks[run.i] = p; if (study && CL.qType(q) === "single") run.checked[run.i] = true; save(); draw(); };
     function draw() {
-      const q = qs[run.i]; const picked = run.picks[run.i]; const reveal = study && picked != null;
+      const q = qs[run.i]; const picked = run.picks[run.i]; const reveal = study && !!run.checked[run.i];
       qBox.replaceChildren(h("div", { class: "row between" }, h("span", { class: "small muted" }, `Question ${run.i + 1} of ${qs.length}`), h("button", { class: "btn sm", type: "button", "aria-pressed": String(!!run.flags[run.i]), onclick: () => { run.flags[run.i] = !run.flags[run.i]; save(); draw(); } }, icon("flag"), run.flags[run.i] ? "Flagged" : "Flag for review")),
-        questionCard(q, { picked, reveal, onPick: (ci) => { if (reveal) return; run.picks[run.i] = ci; save(); draw(); } }),
+        questionCard(q, { picked, reveal, onPick: reveal ? null : setPick, onCheck: study ? () => { run.checked[run.i] = true; save(); draw(); } : null }),
         h("div", { class: "row between" }, h("button", { class: "btn", type: "button", disabled: run.i === 0, onclick: () => { run.i--; save(); draw(); } }, icon("back"), "Previous"), run.i + 1 < qs.length ? h("button", { class: "btn primary", type: "button", onclick: () => { run.i++; save(); draw(); } }, "Next", icon("arrow")) : h("button", { class: "btn primary", type: "button", onclick: () => submit(false) }, "Submit exam")));
       drawPalette();
     }
     function submit(auto) {
       const go = () => { clearInterval(timer); finishExam(run, qs, auto); };
       if (auto) return go();
-      const open = qs.length - Object.keys(run.picks).length; const flagged = Object.values(run.flags).filter(Boolean).length;
+      const open = qs.filter((q, i) => !answered(i)).length; const flagged = Object.values(run.flags).filter(Boolean).length;
       CL.confirm("Submit the exam?", open || flagged ? `${open ? `${open} unanswered` : ""}${open && flagged ? " and " : ""}${flagged ? `${flagged} flagged` : ""}. Unanswered questions count as wrong.` : "Every question has an answer.", "Submit", go);
     }
-    view.append(h("div", { class: "exam-bar card" }, h("strong", {}, `${certName(run.cert)} · ${MODES.find((m2) => m2.id === run.mode).name}`), h("span", { class: "spacer" }), icon("timer"), clockEl, h("button", { class: "btn sm", type: "button", onclick: () => submit(false) }, "Submit")), palette, qBox);
+    const pn = partName(run.cert, run.part);
+    view.append(h("div", { class: "exam-bar card" }, h("strong", {}, `${certName(run.cert)}${pn ? " " + pn : ""} · ${MODES.find((m2) => m2.id === run.mode).name}`), h("span", { class: "spacer" }), icon("timer"), clockEl, h("button", { class: "btn sm", type: "button", onclick: () => submit(false) }, "Submit")), palette, qBox);
     view.prepend(h("h1", { style: "position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" }, "Exam in progress"));
     draw(); tick(); const timer = setInterval(tick, 1000);
-    const onKey = (e) => { if (CL.typingInField() || document.querySelector(".modal-scrim")) return; const q = qs[run.i]; if (/^[1-6]$/.test(e.key) && +e.key <= q.c.length && !(study && run.picks[run.i] != null)) { run.picks[run.i] = +e.key - 1; save(); draw(); } else if (e.key === "ArrowRight" && run.i + 1 < qs.length) { run.i++; save(); draw(); } else if (e.key === "ArrowLeft" && run.i > 0) { run.i--; save(); draw(); } else if (e.key === "f" || e.key === "F") { run.flags[run.i] = !run.flags[run.i]; save(); draw(); } };
+    const onKey = (e) => {
+      if (CL.typingInField() || document.querySelector(".modal-scrim")) return; const q = qs[run.i]; const t = CL.qType(q);
+      if (/^[1-6]$/.test(e.key) && (t === "single" || t === "multi") && +e.key <= q.c.length && !(study && run.checked[run.i])) {
+        const ci = +e.key - 1; if (t === "single") setPick(ci); else { const cur = Array.isArray(run.picks[run.i]) ? run.picks[run.i] : []; setPick(cur.includes(ci) ? cur.filter((x) => x !== ci) : cur.concat(ci).sort((x, y) => x - y)); }
+      } else if (e.key === "Enter" && study && t !== "single" && !run.checked[run.i] && answered(run.i)) { e.preventDefault(); run.checked[run.i] = true; save(); draw(); }
+      else if (e.key === "ArrowRight" && run.i + 1 < qs.length) { run.i++; save(); draw(); } else if (e.key === "ArrowLeft" && run.i > 0) { run.i--; save(); draw(); } else if (e.key === "f" || e.key === "F") { run.flags[run.i] = !run.flags[run.i]; save(); draw(); }
+    };
     document.addEventListener("keydown", onKey);
     return () => { clearInterval(timer); document.removeEventListener("keydown", onKey); };
   }, { section: "exam" });
   function finishExam(run, qs, auto) {
     const secs = Math.min(run.secs || Infinity, Math.round((Date.now() - run.start) / 1000)); let right = 0; const domains = {};
-    qs.forEach((q, i) => { const ok = run.picks[i] === q.a; if (ok) right++; tally(q, ok); const d = (domains[q.domain] = domains[q.domain] || { c: 0, n: 0 }); d.n++; if (ok) d.c++; });
+    qs.forEach((q, i) => { const ok = CL.isCorrect(q, run.picks[i]); if (ok) right++; tally(q, ok); const d = (domains[q.domain] = domains[q.domain] || { c: 0, n: 0 }); d.n++; if (ok) d.c++; });
     const pct = qs.length ? Math.round((100 * right) / qs.length) : 0;
-    const rec = { cert: run.cert, mode: run.mode === "study" ? "study" : "sim", kind: run.mode, n: qs.length, correct: right, pct, secs, date: CL.todayKey(), full: run.full && run.mode === "full", domains, auto: !!auto };
+    const rec = { cert: run.cert, part: run.part || null, mode: run.mode === "study" ? "study" : "sim", kind: run.mode, n: qs.length, correct: right, pct, secs, date: CL.todayKey(), full: run.full && run.mode === "full", domains, auto: !!auto };
     CL.state.exams.push(rec); if (CL.state.exams.length > 200) CL.state.exams.shift();
     CL.award(right * 2, "Exam simulation", "exam"); CL.checkAwards(); CL.save();
     CL.ls.set("cl.examLast", { rec, ids: run.ids, picks: run.picks }); CL.ls.del("cl.examRun"); CL.go("exam-results");
   }
+  CL.finishExamForTest = finishExam;
   CL.route(/^exam-results$/, (view) => {
     const last = CL.ls.get("cl.examLast", null); if (!last) { CL.go("exam"); return; }
-    const { rec, ids, picks } = last; const qs = ids.map((id) => CL.data.questions.find((q) => q.id === id)).filter(Boolean);
-    view.append(CL.head("Score report", `${certName(rec.cert)} · ${(MODES.find((m2) => m2.id === rec.kind) || { name: "Simulation" }).name} · ${CL.fmtDuration(rec.secs)}${rec.auto ? " · time ran out" : ""}`, "exam"));
-    view.append(h("section", { class: "card summary" }, CL.bigRing(rec.pct, 120, `${rec.correct} of ${rec.n}`), h("div", { class: "stack" }, h("p", {}, rec.pct >= 85 ? "Ready range. Keep simulating every few days until the exam so it stays there." : rec.pct >= 70 ? "Close. The domain report below shows where the points went." : "Not yet. Work the weakest domain's lessons and labs, then try a quick simulation."), h("div", { class: "row" }, h("button", { class: "btn primary", type: "button", onclick: () => CL.startExam(rec.cert, rec.kind) }, "Take another"), h("a", { class: "btn", href: "#exam" }, "Simulator home"), CL.pathForCert(rec.cert) ? h("a", { class: "btn", href: "#path-" + CL.pathForCert(rec.cert).id }, "Back to the path") : null))));
+    const { rec, ids, picks } = last; const qs = ids.map((id) => CL.data.questions.find((q) => q.id === id)).filter(Boolean); const pn = partName(rec.cert, rec.part);
+    view.append(CL.head("Score report", `${certName(rec.cert)}${pn ? " " + pn : ""} · ${(MODES.find((m2) => m2.id === rec.kind) || { name: "Simulation" }).name} · ${CL.fmtDuration(rec.secs)}${rec.auto ? " · time ran out" : ""}`, "exam"));
+    view.append(h("section", { class: "card summary" }, CL.bigRing(rec.pct, 120, `${rec.correct} of ${rec.n}`), h("div", { class: "stack" }, h("p", {}, rec.pct >= 85 ? "Ready range. Keep simulating every few days until the exam so it stays there." : rec.pct >= 70 ? "Close. The domain report below shows where the points went." : "Not yet. Work the weakest domain's lessons and labs, then try a quick simulation."), h("div", { class: "row" }, h("button", { class: "btn primary", type: "button", onclick: () => CL.startExam(rec.cert, rec.kind, rec.part) }, "Take another"), h("a", { class: "btn", href: "#exam" }, "Simulator home"), CL.pathForCert(rec.cert) ? h("a", { class: "btn", href: "#path-" + CL.pathForCert(rec.cert).id }, "Back to the path") : null))));
     view.append(h("section", { class: "card stack" }, CL.cardHead("By domain", "blue", "layers"), ...Object.entries(rec.domains).sort((a, b) => a[1].c / a[1].n - b[1].c / b[1].n).map(([d, x]) => { const p2 = Math.round((100 * x.c) / x.n); return h("div", { class: "domain-row" }, h("span", {}, d), CL.meter(p2, `${x.c}/${x.n}`, p2 < 70 ? "warn" : "good")); })));
     view.append(h("section", { class: "stack", style: "gap:12px" }, h("h2", {}, "Review every question"), ...qs.map((q, i) => questionCard(q, { picked: picks[i] != null ? picks[i] : null, reveal: true }))));
   }, { section: "exam" });
