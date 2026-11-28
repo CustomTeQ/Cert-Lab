@@ -179,13 +179,20 @@
     { id: "full", name: "Full length", sub: "The real count and time limit, with a new set of questions each time.", icon: "trophy", color: "green" }
   ];
   const factsOf = CL.examFacts; const plan = CL.examPlan; const partsOf = CL.examParts;
-  function bankNote(cert, part, md, pl) {
+  // Honesty rule: the cards always say how big the bank is next to the real exam, and say so plainly whenever a run
+  // is shorter than the real thing or two modes would serve the same questions.
+  function bankNote(cert, part, md, pl, all) {
     if (!pl.pool) return "No simulator questions yet for this track.";
-    if (pl.n < pl.want) return `The bank has ${pl.pool} question${pl.pool === 1 ? "" : "s"}, fewer than the ${pl.want} this mode needs, so it uses all ${pl.pool}${pl.secs ? " at the real pace" : ""}.`;
-    if (md.id !== "full") return null;
-    const cy = CL.examCycleInfo(cert, part, "full"); const runs = Math.floor(cy.fresh / pl.n);
-    return pl.pool === pl.n ? `The bank has ${pl.pool} questions, the same as one full exam, so every full run uses all of them in a new order.`
-      : `Bank: ${pl.pool} questions. ${cy.fresh} not used yet in this cycle${runs ? `, enough for ${runs} more full run${runs === 1 ? "" : "s"} with no repeats` : ", so the next run finishes the cycle and starts reusing the oldest questions"}.`;
+    const of = `Bank: ${pl.pool} of ~${pl.count} questions on the real exam.`;
+    if (md.id === "full") {
+      if (pl.pool < pl.count) return `${of} This run is shorter than the real exam.`;
+      const cy = CL.examCycleInfo(cert, part, "full"); const runs = Math.floor(cy.fresh / pl.n);
+      return pl.pool === pl.n ? `${of} Every full run uses all of them in a new order.`
+        : `Bank: ${pl.pool} questions, ${pl.n} per full run. ${cy.fresh} not used yet${runs ? `, enough for ${runs} more full run${runs === 1 ? "" : "s"} with no repeats` : ", so the next run finishes the cycle and then reuses the oldest questions first"}.`;
+    }
+    if (md.id === "half" && all.full.n === pl.n) return `${of} Half length and full length both use all ${pl.n} until the bank grows.`;
+    if (pl.n < pl.want) return `${of} This run uses all ${pl.n}, fewer than the ${pl.want} this mode is meant to have.`;
+    return null;
   }
   CL.examSetup = function (view, fixedCert) {
     const certs = CL.data.catalog.filter((c) => CL.simPool(c.id).length >= 5);
@@ -196,8 +203,9 @@
     const partBox = h("div", {}); const modes = h("div", { class: "mode-cards" }); const hist = h("div", {}); const facts = h("p", { class: "small muted" });
     function drawPart() { const ps = partsOf(cert); partBox.replaceChildren(ps ? CL.segmented(ps.map((x) => [x.id, x.name]), part, (v) => { part = v; CL.ls.set("cl.examPart." + cert, v); drawModes(); drawHist(); }, "Which exam") : ""); }
     function drawModes() {
-      modes.replaceChildren(...MODES.map((md) => { const pl = plan(cert, part, md.id); const note = bankNote(cert, part, md, pl);
-        return h("button", { class: "card link mode-card stack", type: "button", onclick: () => CL.startExam(cert, md.id, part), disabled: !pl.n }, h("div", { class: "row", style: "gap:10px" }, tile(md.color, md.icon, "md"), h("strong", {}, md.name)), h("span", { class: "small muted" }, md.sub), h("span", { class: "small" }, pl.secs ? `${pl.n} questions · ${CL.fmtDuration(pl.secs)}` : `${pl.n} questions · no timer`), note ? h("span", { class: "small bank-note" + (pl.n < pl.want || !pl.pool ? " short" : "") }, note) : null); }));
+      const all = { full: plan(cert, part, "full") };
+      modes.replaceChildren(...MODES.map((md) => { const pl = plan(cert, part, md.id); const note = bankNote(cert, part, md, pl, all);
+        return h("button", { class: "card link mode-card stack", type: "button", onclick: () => CL.startExam(cert, md.id, part), disabled: !pl.n }, h("div", { class: "row", style: "gap:10px" }, tile(md.color, md.icon, "md"), h("strong", {}, md.name)), h("span", { class: "small muted" }, md.sub), h("span", { class: "small" }, pl.secs ? `${pl.n} questions · ${CL.fmtDuration(pl.secs)}` : `${pl.n} questions · no timer`), note ? h("span", { class: "small bank-note" + (pl.n < pl.want || pl.pool < pl.count ? " short" : "") }, note) : null); }));
       const [count, mins, why] = factsOf(cert); facts.textContent = `Full length here means ${count} questions in ${mins} minutes.${why ? " " + why : ""}`;
     }
     function drawHist() {
@@ -214,10 +222,26 @@
       h("p", { class: "small muted" }, "Each run follows the official domain weights. Questions with more than one part (choose two, matching, ordering) score only when every part is right.")));
     view.append(h("section", { class: "card stack" }, CL.cardHead("Your trend", "purple", "chart"), hist));
     drawAll();
-    if (CL.ls.get("cl.examRun", null)) view.prepend(h("div", { class: "notice new" }, "You have an exam in progress. ", h("a", { href: "#exam-run" }, "Resume it")));
+    const unfinished = CL.ls.get("cl.examRun", null);
+    if (unfinished) view.prepend(h("div", { class: "notice new row between" }, h("span", {}, "Simulation in progress: ", CL.examRunSummary(unfinished), "."), h("span", { class: "row", style: "gap:8px" }, h("a", { class: "btn sm primary", href: "#exam-run" }, "Resume"), h("button", { class: "btn sm", type: "button", onclick: () => CL.confirm("Discard the unfinished simulation?", "Its answers are not scored or saved.", "Discard", () => { CL.ls.del("cl.examRun"); CL.rerender(); }, true) }, "Discard"))));
   };
   CL.route(/^exam$/, (view) => CL.examSetup(view), { section: "exam" });
-  CL.startExam = function (cert, mode, part) {
+  // Starting a simulation while another is unfinished asks first: resume it, restart with the new one, or discard it.
+  CL.examRunSummary = function (run) {
+    const qs = run.ids.map((id) => CL.data.questions.find((q) => q.id === id)).filter(Boolean); const done = qs.filter((q, i) => CL.isAnswered(q, run.picks[i])).length;
+    const left = run.secs ? Math.max(0, run.secs - Math.floor((Date.now() - run.start) / 1000)) : null; const md = MODES.find((m2) => m2.id === run.mode) || { name: "Simulation" };
+    return `${certName(run.cert)} · ${md.name} · ${done} of ${qs.length} answered${left != null ? ` · ${CL.fmtDuration(left)} left` : ""}`;
+  };
+  CL.startExam = function (cert, mode, part, force) {
+    const cur = CL.ls.get("cl.examRun", null);
+    if (cur && !force) {
+      CL.dialog({ title: "A simulation is already in progress", body: `${CL.examRunSummary(cur)}. Resume it, restart with the simulation you just picked, or discard the unfinished one?`, actions: [
+        { label: "Resume", primary: true, onClick: () => CL.go("exam-run") },
+        { label: "Restart", onClick: () => { CL.ls.del("cl.examRun"); CL.startExam(cert, mode, part, true); } },
+        { label: "Discard", danger: true, onClick: () => { CL.ls.del("cl.examRun"); CL.toast("The unfinished simulation was discarded."); CL.rerender(); } }
+      ] });
+      return;
+    }
     const ps = partsOf(cert); if (ps && !ps.some((x) => x.id === part)) part = CL.ls.get("cl.examPart." + cert, ps[0].id); if (!ps) part = null;
     const pl = plan(cert, part, mode); if (!pl.n) { CL.toast("This track has no simulator questions yet."); return; }
     const qs = CL.drawExamRun(cert, part, mode, pl.n);

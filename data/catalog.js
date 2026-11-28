@@ -333,85 +333,88 @@ window.CL.data.catalog = [
  {
   "id": "aplus",
   "vendor": "CompTIA",
-  "name": "A+",
-  "code": "220-1201 / 220-1202 (V15)",
+  "name": "A+ Core 1",
+  "code": "220-1201 (V15)",
   "level": "Entry",
   "role": "Help desk and field tech",
   "launched": "2025-03-25",
   "retire": null,
   "retireNote": "Not announced. CompTIA usually retires a version about 3 years after launch, so expect roughly late 2028.",
-  "cost": "$274 per exam (two exams)",
-  "format": "Up to 90 questions, 90 minutes each. Pass: 675 (Core 1), 700 (Core 2). Includes performance-based items.",
+  "cost": "$274 (one of two exams; A+ needs both cores)",
+  "format": "Up to 90 questions in 90 minutes. Pass: 675 on a 100 to 900 scale. Multiple choice (single and multiple response), drag and drop, and performance-based items.",
   "official": "https://www.comptia.org/en-us/certifications/a/",
   "objectives": "https://www.comptia.org/en-us/certifications/a/core-1-and-2-v15/",
-  "why": "The baseline for school site techs. Core 2 maps almost directly to daily work: Windows settings, user accounts, malware cleanup, printers, documentation, and change control.",
+  "why": "The hardware half of A+: mobile devices, networking, PC hardware, virtualization and cloud, and hardware and network troubleshooting. A+ certification needs this exam and Core 2.",
   "domains": [
    [
-    "Core 1: Mobile devices",
+    "Mobile devices",
     13
    ],
    [
-    "Core 1: Networking",
+    "Networking",
     23
    ],
    [
-    "Core 1: Hardware",
+    "Hardware",
     25
    ],
    [
-    "Core 1: Virtualization and cloud computing",
+    "Virtualization and cloud computing",
     11
    ],
    [
-    "Core 1: Hardware and network troubleshooting",
+    "Hardware and network troubleshooting",
+    28
+   ]
+  ],
+  "plan": [
+   "Week 1: mobile devices and the troubleshooting method.",
+   "Week 2: networking, ports, Wi-Fi and network tools.",
+   "Week 3: hardware, storage, printers and power.",
+   "Week 4: virtualization and cloud, then hardware and network troubleshooting with full simulations."
+  ],
+  "pair": "aplus-core2"
+ },
+ {
+  "id": "aplus-core2",
+  "vendor": "CompTIA",
+  "name": "A+ Core 2",
+  "code": "220-1202 (V15)",
+  "level": "Entry",
+  "role": "Help desk and field tech",
+  "launched": "2025-03-25",
+  "retire": null,
+  "retireNote": "Not announced. CompTIA usually retires a version about 3 years after launch, so expect roughly late 2028.",
+  "cost": "$274 (one of two exams; A+ needs both cores)",
+  "format": "Up to 90 questions in 90 minutes. Pass: 700 on a 100 to 900 scale. Multiple choice (single and multiple response), drag and drop, and performance-based items.",
+  "official": "https://www.comptia.org/en-us/certifications/a/",
+  "objectives": "https://www.comptia.org/en-us/certifications/a/core-1-and-2-v15/",
+  "why": "The software half of A+: Windows, macOS and Linux, security, software troubleshooting and operational procedures. Most of it maps straight to daily help desk work.",
+  "domains": [
+   [
+    "Operating systems",
     28
    ],
    [
-    "Core 2: Operating systems",
+    "Security",
     28
    ],
    [
-    "Core 2: Security",
-    28
-   ],
-   [
-    "Core 2: Software troubleshooting",
+    "Software troubleshooting",
     23
    ],
    [
-    "Core 2: Operational procedures",
+    "Operational procedures",
     21
    ]
   ],
   "plan": [
-   "Week 1-2: Core 1 hardware, networking basics, Wi-Fi standards, cables.",
-   "Week 3: Core 1 troubleshooting methodology; practice daily.",
-   "Week 4-5: Core 2 Windows 11 tools, control panel vs Settings, command line.",
-   "Week 6: Core 2 security and malware removal steps, then full practice exams."
+   "Week 1: Windows 11 tools, settings and the command line.",
+   "Week 2: security, accounts, malware removal and data handling.",
+   "Week 3: software troubleshooting for Windows, mobile and security issues.",
+   "Week 4: operational procedures, then full simulations."
   ],
-  "parts": [
-   {
-    "id": "core1",
-    "name": "Core 1 (220-1201)",
-    "domains": [
-     0,
-     1,
-     2,
-     3,
-     4
-    ]
-   },
-   {
-    "id": "core2",
-    "name": "Core 2 (220-1202)",
-    "domains": [
-     5,
-     6,
-     7,
-     8
-    ]
-   }
-  ]
+  "pair": "aplus"
  },
  {
   "id": "serverplus",

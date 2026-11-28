@@ -70,7 +70,7 @@
       const mods = T.p ? T.p.modules.filter((m) => CL.moduleProgress(T.p, m).pct < 100) : [];
       const per = Math.max(1, Math.ceil(mods.length / Math.max(1, weeks - 1)));
       const rows = []; for (let w = 0; w < weeks; w++) { const chunk = mods.slice(w * per, w * per + per); const last = w === weeks - 1; rows.push(h("div", { class: "list-row" }, h("span", { class: "mod-num" }, String(w + 1)), h("div", { class: "grow stack", style: "gap:2px" }, h("strong", { class: "small" }, `Week of ${CL.fmtDate(CL.addDays(todayKey(), w * 7), { month: "short", day: "numeric" })}`), h("span", { class: "small muted" }, chunk.length ? chunk.map((m) => m.title).join(", ") : last ? "Full-length simulations, weakest domains, rest the day before" : "Review cards daily, redo missed labs, quick simulations")))); if (rows.length > 40) break; }
-      out.replaceChildren(h("div", { class: "big-figure" }, h("strong", {}, plan.examDate ? `${hpw} h` : CL.fmtDate(exam)), h("span", {}, plan.examDate ? `per week to be ready by ${CL.fmtDate(plan.examDate)}` : `a realistic exam date at ${hpw} hours a week`)),
+      out.replaceChildren(h("div", { class: "big-figure" }, h("strong", {}, plan.examDate ? `${hpw} hours` : CL.fmtDate(exam)), h("span", {}, plan.examDate ? ` a week gets you ready by ${CL.fmtDate(plan.examDate)}.` : ` is a realistic exam date at ${hpw} hour${hpw === 1 ? "" : "s"} a week.`)),
         hpw > 12 ? h("div", { class: "notice" }, "That is a heavy load next to a full-time job. Consider a later date.") : null,
         h("p", { class: "small muted" }, `About ${leftH} hours left${T.p ? ` (${pr.pct}% of the path done)` : ""}, ${weeks} week${weeks === 1 ? "" : "s"}.`), ...rows);
     }

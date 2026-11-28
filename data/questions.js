@@ -2,11 +2,11 @@
 window.CL.data.questions = [
 {
 "id": "ap01",
-"obj": "C1-2.2",
+"obj": "2.2",
 "difficulty": 2,
 "scenario": true,
 "cert": "aplus",
-"domain": "Core 1: Networking",
+"domain": "Networking",
 "q": "A classroom projector connects to the teacher PC over the school Wi-Fi and drops every few minutes. Thirty student laptops in the same room are fine. What should you check first?",
 "c": [
 "Replace the projector's HDMI cable",
@@ -19,11 +19,11 @@ window.CL.data.questions = [
 },
 {
 "id": "ap02",
-"obj": "C1-5.1",
+"obj": "5.1",
 "difficulty": 2,
 "scenario": true,
 "cert": "aplus",
-"domain": "Core 1: Hardware and network troubleshooting",
+"domain": "Hardware and network troubleshooting",
 "q": "A lab PC powers on, fans spin, but there is no display and it beeps repeatedly. Most likely cause?",
 "c": [
 "Failed power supply",
@@ -36,11 +36,11 @@ window.CL.data.questions = [
 },
 {
 "id": "ap03",
-"obj": "C2-1.4",
+"obj": "1.4",
 "difficulty": 1,
 "scenario": true,
-"cert": "aplus",
-"domain": "Core 2: Operating systems",
+"cert": "aplus-core2",
+"domain": "Operating systems",
 "q": "You need to see which startup programs slow down a staff laptop running Windows 11. Which tool shows startup impact?",
 "c": [
 "msconfig > Startup tab",
@@ -53,11 +53,11 @@ window.CL.data.questions = [
 },
 {
 "id": "ap04",
-"obj": "C2-2.5",
+"obj": "2.5",
 "difficulty": 2,
 "scenario": true,
-"cert": "aplus",
-"domain": "Core 2: Security",
+"cert": "aplus-core2",
+"domain": "Security",
 "q": "A teacher reports a pop-up saying their PC is infected and to call a phone number. What is the correct first step from the CompTIA malware removal process?",
 "c": [
 "Run a full antivirus scan immediately",
@@ -70,11 +70,11 @@ window.CL.data.questions = [
 },
 {
 "id": "ap05",
-"obj": "C2-4.2",
+"obj": "4.2",
 "difficulty": 2,
 "scenario": true,
-"cert": "aplus",
-"domain": "Core 2: Operational procedures",
+"cert": "aplus-core2",
+"domain": "Operational procedures",
 "q": "Before re-imaging a shared office PC during the school day, what should you do per change-management best practice?",
 "c": [
 "Just do it; imaging is routine",
@@ -87,11 +87,11 @@ window.CL.data.questions = [
 },
 {
 "id": "ap06",
-"obj": "C2-1.5",
+"obj": "1.5",
 "difficulty": 1,
 "scenario": false,
-"cert": "aplus",
-"domain": "Core 2: Operating systems",
+"cert": "aplus-core2",
+"domain": "Operating systems",
 "q": "Which command shows the current IP address, default gateway and DNS servers on a Windows PC in one output?",
 "c": [
 "ipconfig",
@@ -104,11 +104,11 @@ window.CL.data.questions = [
 },
 {
 "id": "ap07",
-"obj": "C1-5.6",
+"obj": "5.6",
 "difficulty": 2,
 "scenario": true,
 "cert": "aplus",
-"domain": "Core 1: Hardware and network troubleshooting",
+"domain": "Hardware and network troubleshooting",
 "q": "A network printer prints a test page from its panel but jobs from PCs never arrive. Which is the most useful next check?",
 "c": [
 "Replace the toner",
@@ -121,11 +121,11 @@ window.CL.data.questions = [
 },
 {
 "id": "ap08",
-"obj": "C2-2.2",
+"obj": "2.2",
 "difficulty": 1,
 "scenario": true,
-"cert": "aplus",
-"domain": "Core 2: Security",
+"cert": "aplus-core2",
+"domain": "Security",
 "q": "Which Windows feature should be enabled on staff laptops that leave the building so a lost device does not expose student data?",
 "c": [
 "Windows Firewall",

@@ -274,9 +274,11 @@ window.CL.data.coverage = {
   "4.1": { lessons: ["np-methodology"] }, "4.5": { partial: ["np-service-issues"] }
  },
  aplus: {
-  "C1-2.1": { lessons: ["np-ports"], tries: ["np-ports/ports"] }, "C1-2.2": { lessons: ["np-wireless"] }, "C1-4.2": { lessons: ["np-cloud"] },
-  "C1-2.8": { partial: ["np-tools"] }, "C1-5.5": { partial: ["np-service-issues"] }, "C2-1.7": { partial: ["ccna-hostip"] }, "C2-2.2": { partial: ["md-bitlocker"] },
-  "C2-2.5": { partial: ["np-attacks"] }, "C2-4.1": { partial: ["np-docs"] }, "C2-4.2": { partial: ["np-docs"] }
+  "2.1": { lessons: ["np-ports"], tries: ["np-ports/ports"] }, "2.2": { lessons: ["np-wireless"] }, "4.2": { lessons: ["np-cloud"] },
+  "2.8": { partial: ["np-tools"] }, "5.5": { partial: ["np-service-issues"] }
+ },
+ "aplus-core2": {
+  "1.7": { partial: ["ccna-hostip"] }, "2.2": { partial: ["md-bitlocker"] }, "2.5": { partial: ["np-attacks"] }, "4.1": { partial: ["np-docs"] }, "4.2": { partial: ["np-docs"] }
  },
  secplus: { "2.2": { partial: ["np-attacks"] }, "3.2": { partial: ["np-defense"] }, "4.5": { partial: ["np-sec-concepts"] } },
  "sc-300": { "1.4": { lessons: ["az-hybrid-identity"], tries: ["az-hybrid-identity/upn"] }, "2.2": { partial: ["md-compliance"] } },

@@ -22,8 +22,10 @@
     const map = (CL.data.coverage || {})[certId] || {};
     const cert = (CL.data.catalog || []).find((c) => c.id === certId) || { id: certId, name: certId, domains: [] };
     const qs = (CL.data.questions || []).filter((q) => q.cert === certId);
-    const path = (CL.data.paths || []).find((p) => p.cert === certId);
-    const cards = path ? (path.cards || []).map((c, i) => ({ id: `${path.id}-c${i + 1}`, obj: c[3] || null, domain: c[2] || "" })) : [];
+    const path = (CL.data.paths || []).find((p) => p.cert === certId || (p.certs || []).includes(certId));
+    // A path that serves two exams (A+ Core 1 and Core 2) keeps one deck; a card belongs to the exam that owns its domain.
+    const ownDomains = new Set((cert.domains || []).map((d) => d[0]));
+    const cards = path ? (path.cards || []).map((c, i) => ({ id: `${path.id}-c${i + 1}`, front: c[0], obj: c[3] || null, domain: c[2] || "" })).filter((c) => !(path.certs && path.certs.length > 1) || ownDomains.has(c.domain)) : [];
     const LI = lessonIndex(); const labs = {}; for (const l of CL.data.labs || []) labs[l.id] = l;
     const missing = [];
     const pick = (ids, kind) => (ids || []).filter((id) => {
@@ -35,8 +37,9 @@
       return ok;
     });
     // Labs and tries may also carry their own obj tags; they join the matrix automatically.
-    const taggedLabs = (id, exact) => Object.values(labs).filter((l) => l.path === (path && path.id) && (l.obj || []).some((t) => tagMatches(t, id, exact))).map((l) => l.id);
-    const taggedTries = (id, exact) => Object.values(LI).filter((x) => x.path === path).flatMap((x) => Object.entries(x.l.tries || {}).filter(([, t]) => (t.obj || []).some((o) => tagMatches(o, id, exact))).map(([tid]) => `${x.id}/${tid}`));
+    const forCert = (x) => !x.cert || x.cert === certId;
+    const taggedLabs = (id, exact) => Object.values(labs).filter((l) => l.path === (path && path.id) && forCert(l) && (l.obj || []).some((t) => tagMatches(t, id, exact))).map((l) => l.id);
+    const taggedTries = (id, exact) => Object.values(LI).filter((x) => x.path === path && forCert(x.l)).flatMap((x) => Object.entries(x.l.tries || {}).filter(([, t]) => forCert(t) && (t.obj || []).some((o) => tagMatches(o, id, exact))).map(([tid]) => `${x.id}/${tid}`));
     const cell = (id, exact) => {
       const e = map[id] || {};
       return {

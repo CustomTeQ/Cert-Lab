@@ -17,11 +17,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - name: Run every lesson, lab and data check
+      - name: Run every lesson, lab, simulator and data check (includes the bank and domain-weight gate)
         run: sh tools/run-all.sh
+      - name: Banks never shrink without a "Bank change:" note, and never drop below a reached minimum
+        run: node tools/bankgate.js . "${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Playwright (drives the Chrome that the runner already has)
+        run: pip install playwright==1.63.0
+      - name: Render every page in Chrome; fail on null or undefined text, page errors or a broken alias
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          sleep 2
+          python3 tools/smoke.py routes
+          python3 tools/smoke.py routes --phone --dark
+          python3 tools/formatcheck.py
+          python3 tools/formatcheck.py --phone --dark
       - name: Write content counts and blueprint coverage to the run summary
         if: always()
         run: node tools/audit.js . --summary >> "$GITHUB_STEP_SUMMARY"

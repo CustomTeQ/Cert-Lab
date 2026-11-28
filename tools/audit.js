@@ -10,7 +10,13 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 for (const m of html.matchAll(/src="(data\/[^"]+\.js)"/g)) if (!files.includes(m[1])) files.push(m[1]);
 files.push('js/coverage.js', 'js/sim.js', 'js/ui.js');
 const ctx = load(root, files); const CL = ctx.CL;
-const FULL = ['ccna', 'netplus', 'md-102', 'az-802']; const MIN = (id) => (FULL.includes(id) ? 300 : 90); const DRIFT = 3; const SCEN = 40;
+// Rebuild rules (brief of November 27, 2026). Priority banks have minimums; every other bank is in maintenance and must
+// never end up smaller than it was when the pass started (the counts on main, commit 055780f).
+const PRIORITY = { netplus: 300, aplus: 150, 'aplus-core2': 150, ccna: 300 };
+// Priority certs whose bank work is finished: from here on the minimum is enforced, not just reported.
+const FINISHED = ['ccna'];
+const START = { aplus: 8, netplus: 27, secplus: 10, serverplus: 4, 'ccst-it': 4, 'ccst-net': 4, ccna: 31, clf: 5, saa: 5, soa: 5, 'md-102': 25, 'az-802': 32, 'az-900': 4, 'sc-900': 4, 'az-104': 4, 'sc-300': 4, 'gws-assoc': 4, itil4: 4, encor: 9 };
+const FULL = Object.keys(PRIORITY); const MIN = (id) => PRIORITY[id] || START[id] || 0; const DRIFT = 3; const SCEN = 40;
 const out = { generated: new Date().toISOString().slice(0, 10), certs: [], paths: [], totals: {} };
 for (const c of CL.data.catalog) {
   const all = CL.data.questions.filter((q) => q.cert === c.id); const qs = CL.simPool(c.id); const n = qs.length; const bp = (CL.data.blueprints || {})[c.id];
@@ -30,19 +36,31 @@ for (const p of CL.data.paths) {
 out.totals = { bank: CL.data.questions.length, sim: out.certs.reduce((n, c) => n + c.bank, 0), lessons: out.paths.reduce((n, p) => n + p.lessons, 0), labs: CL.data.labs.length, tries: out.paths.reduce((n, p) => n + p.tries, 0), cards: out.paths.reduce((n, p) => n + p.cards, 0),
   objectives: out.certs.reduce((n, c) => n + (c.coverage ? c.coverage.objectives : 0), 0) };
 const gateFails = [];
-for (const c of out.certs) { if (c.bank < c.minimum) gateFails.push(`${c.id}: bank ${c.bank} is below ${c.minimum}`); if (c.full && c.scenarioPct < SCEN) gateFails.push(`${c.id}: ${c.scenarioPct}% scenario questions, needs ${SCEN}%`); if (c.withObj < c.bank || c.withDifficulty < c.bank) gateFails.push(`${c.id}: questions without obj or difficulty`); for (const d of c.domains) if (d.drift != null && Math.abs(d.drift) > DRIFT) gateFails.push(`${c.id}: "${d.name}" is ${d.pct}% of the bank, target ${d.target}% (off by ${Math.abs(d.drift)})`); }
-out.gate = { minimums: Object.fromEntries(out.certs.map((c) => [c.id, c.minimum])), maxDrift: DRIFT, scenarioMinimum: SCEN, failures: gateFails };
+for (const c of out.certs) {
+  const total = c.bank + c.legacy; const prio = !!PRIORITY[c.id]; const done = prio && c.bank >= c.minimum;
+  if (prio && FINISHED.includes(c.id) && c.bank < c.minimum) gateFails.push(`${c.id}: bank ${c.bank} is below its minimum of ${c.minimum}`);
+  // A+ was one entry when the pass started; its eight questions are now split across the two cores.
+  if (!prio && total < (START[c.id] || 0)) gateFails.push(`${c.id}: bank ${total} is smaller than at the start of the rebuild (${START[c.id]})`);
+  if (c.id === 'aplus' || c.id === 'aplus-core2') { const both = out.certs.filter((x) => x.id === 'aplus' || x.id === 'aplus-core2').reduce((n, x) => n + x.bank + x.legacy, 0); if (both < START.aplus) gateFails.push(`A+: ${both} questions across both cores, fewer than the ${START.aplus} at the start`); }
+  if (c.withObj < c.bank || c.withDifficulty < c.bank) gateFails.push(`${c.id}: questions without obj or difficulty`);
+  if (done) {
+    if (c.scenarioPct < SCEN) gateFails.push(`${c.id}: ${c.scenarioPct}% scenario questions, needs ${SCEN}%`);
+    for (const d of c.domains) if (d.drift != null && Math.abs(d.drift) > DRIFT) gateFails.push(`${c.id}: "${d.name}" is ${d.pct}% of the bank, target ${d.target}% (off by ${Math.abs(d.drift)})`);
+  }
+  c.priority = prio; c.status = !prio ? 'maintenance' : done ? 'minimum met' : 'in progress';
+}
+out.gate = { priority: PRIORITY, finished: FINISHED, start: START, maxDrift: DRIFT, scenarioMinimum: SCEN, failures: gateFails };
 const f1 = (x) => (x == null ? 'n/a' : `${x}%`);
 if (flags.has('--json')) { console.log(JSON.stringify(out, null, 1)); }
 else if (flags.has('--summary')) {
   const L = [];
   L.push('## Cert Lab content and coverage', '', `Bank: **${out.totals.sim}** simulator questions (plus ${out.totals.bank - out.totals.sim} legacy practice questions) · Lessons: **${out.totals.lessons}** · Labs: **${out.totals.labs}** · Try it exercises: **${out.totals.tries}** · Flashcards: **${out.totals.cards}** · Blueprint objectives: **${out.totals.objectives}**`, '');
-  L.push('| Track | Exam | Bank (minimum) | Largest domain drift | Scenario | Formats | Lesson | Hands-on | 5+ questions |', '|---|---|---|---|---|---|---|---|---|');
+  L.push('| Track | Exam | Status | Bank (minimum) | Largest domain drift | Scenario | Formats | Lesson | Hands-on | 5+ questions |', '|---|---|---|---|---|---|---|---|---|---|');
   const fm = (c) => Object.entries(c.types).map(([k, v]) => `${k} ${v}`).join(', ') + (c.exhibits ? `, exhibits ${c.exhibits}` : '');
-  for (const c of out.certs) { const s = c.coverage || {}; L.push(`| ${c.name} | ${c.exam || c.code} | ${c.bank} (${c.minimum}) | ${c.bank ? c.maxDrift + ' points' : 'n/a'} | ${c.scenarioPct}% | ${fm(c)} | ${f1(s.lessonPct)} | ${s.handsOn ? f1(s.practicePct) + ` (${s.practice} of ${s.handsOn})` : 'n/a'} | ${f1(s.questionsPct)} |`); }
+  for (const c of out.certs) { const s = c.coverage || {}; L.push(`| ${c.name} | ${c.exam || c.code} | ${c.status} | ${c.bank} (${c.minimum}) | ${c.bank ? c.maxDrift + ' points' : 'n/a'} | ${c.scenarioPct}% | ${fm(c)} | ${f1(s.lessonPct)} | ${s.handsOn ? f1(s.practicePct) + ` (${s.practice} of ${s.handsOn})` : 'n/a'} | ${f1(s.questionsPct)} |`); }
   L.push('', '| Path | Lessons | Tries | Labs | Ticket labs | Flashcards | Longest lesson |', '|---|---|---|---|---|---|---|');
   for (const p of out.paths) L.push(`| ${p.id} | ${p.lessons} | ${p.tries} | ${p.labs} | ${p.ticketLabs} | ${p.cards} | ${p.maxMins} min |`);
-  L.push('', gateFails.length ? `Targets not met yet (${gateFails.length}): banks below minimum or domains off by more than ${DRIFT} points.` : 'All bank minimums and domain targets are met.');
+  L.push('', gateFails.length ? `Gate failures (${gateFails.length}): ` + gateFails.join('; ') : `Gate passed: finished priority banks at their minimums with every domain within ${DRIFT} points, and no maintenance bank smaller than at the start.`);
   console.log(L.join('\n'));
 } else {
   console.log('BANK (simulator pool) and BLUEPRINT COVERAGE');
@@ -53,6 +71,6 @@ else if (flags.has('--summary')) {
   for (const p of out.paths) console.log(`${p.id.padEnd(8)} ${String(p.modules).padStart(7)} ${String(p.lessons).padStart(7)} ${String(p.quiz).padStart(4)} ${String(p.tries).padStart(5)} ${String(p.labs).padStart(4)} ${String(p.ticketLabs).padStart(10)} ${String(p.cards).padStart(5)} ${String(p.cardsWithObj).padStart(8)} ${String(p.minutes).padStart(7)} ${String(p.maxMins).padStart(13)}`);
   console.log('\nDOMAIN SPREAD OF THE BANK (count, share of bank vs target)');
   for (const c of out.certs) console.log(`${c.id}: ` + c.domains.map((d) => `${d.name.slice(0, 26)} ${d.count} (${d.pct}% vs ${d.target}%)`).join(' | '));
-  console.log(`\nTARGETS: ${gateFails.length ? gateFails.length + ' not met (banks below minimum or domains off by more than ' + DRIFT + ' points)' : 'all met'}`);
+  console.log(`\nGATE: ${gateFails.length ? gateFails.length + ' failure(s)' : 'passed'}`); for (const f of gateFails) console.log('  ' + f);
 }
 if (flags.has('--gate') && gateFails.length) { console.error(gateFails.join('\n')); process.exitCode = 1; }

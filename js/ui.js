@@ -23,6 +23,33 @@
     { id: "backup", label: "Backup and restore", short: "Backup", tile: "gray", icon: "disk" }
   ];
   CL.TABS = ["home", "paths", "labs", "practice"];
+  // Names people type or bookmark for each main section. Unknown hashes used to fall back to the dashboard;
+  // these land where a person expects. Real routes always win over an alias.
+  CL.ROUTE_ALIASES = {
+    dashboard: "home", start: "home", index: "home", main: "home", today: "home",
+    path: "paths", learn: "paths", learning: "paths", "learning-paths": "paths", courses: "paths", course: "paths", lessons: "paths", tracks: "paths",
+    lab: "labs", "hands-on": "labs", handson: "labs", tickets: "labs",
+    flashcards: "review", flashcard: "review", cards: "review", card: "review", deck: "review", decks: "review", "spaced-review": "review", srs: "review",
+    simulator: "exam", "exam-simulator": "exam", exams: "exam", simulation: "exam", simulations: "exam", "practice-exam": "exam", "mock-exam": "exam", mock: "exam", test: "exam", tests: "exam",
+    quiz: "practice", quizzes: "practice", questions: "practice", "practice-questions": "practice", bank: "practice", drills: "practice",
+    rank: "progress", ranks: "progress", badges: "progress", badge: "progress", points: "progress", stats: "progress", streak: "progress", awards: "progress", achievements: "progress",
+    career: "roadmap", ladder: "roadmap", "career-ladder": "roadmap", careers: "roadmap",
+    "exam-coverage": "coverage", objectives: "coverage", blueprint: "coverage", blueprints: "coverage", matrix: "coverage",
+    plan: "planner", plans: "planner", "study-planner": "planner", "study-plan": "planner", schedule: "planner",
+    calendar: "december", advent: "december", "lab-calendar": "december", "advent-calendar": "december", "december-calendar": "december",
+    console: "sandbox", "free-console": "sandbox", terminal: "sandbox", cli: "sandbox", playground: "sandbox",
+    restore: "backup", export: "backup", import: "backup", "backup-and-restore": "backup",
+    "subnet-sprint": "sprint", subnetting: "sprint", subnet: "sprint"
+  };
+  CL.resolveAlias = function (route) {
+    if (CL.routes.some((r) => r.rx.test(route))) return null;
+    const k = String(route).toLowerCase();
+    if (CL.ROUTE_ALIASES[k]) return CL.ROUTE_ALIASES[k];
+    if (k !== route && CL.routes.some((r) => r.rx.test(k))) return k;
+    const p = CL.data.paths.find((x) => x.id === k || x.cert === k); if (p) return "path-" + p.id;
+    const c = CL.data.catalog.find((x) => x.id === k); if (c) return "cert-" + c.id;
+    return null;
+  };
   CL.sectionById = (id) => CL.SECTIONS.find((s) => s.id === id);
   CL.go = (hash) => { if (location.hash === "#" + hash) CL.rerender(); else location.hash = "#" + hash; };
 
@@ -81,7 +108,8 @@
     return IDX;
   };
   CL.pathById = (id) => CL.data.paths.find((p) => p.id === id);
-  CL.pathForCert = (certId) => CL.data.paths.find((p) => p.cert === certId);
+  // A path can serve more than one exam (A+ pairs Core 1 and Core 2), listed in certs.
+  CL.pathForCert = (certId) => CL.data.paths.find((p) => p.cert === certId || (p.certs || []).includes(certId));
   CL.lessonRef = (id) => CL.index().lessons[id] || null;
   CL.labById = (id) => CL.index().labs[id] || null;
   CL.labsFor = (pathId) => CL.data.labs.filter((l) => l.path === pathId);

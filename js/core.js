@@ -11,6 +11,15 @@
   CL.addQuestions = (arr) => CL.data.questions.push(...arr);
   CL.engines = {};
 
+  // ---------- DOM insertion guard ----------
+  // append, prepend, replaceChildren, before and after turn null or undefined into the text "null" or "undefined".
+  // Views often pass optional pieces such as "cond ? el : null", so drop empty values before they reach the DOM.
+  const keep = (x) => x != null && x !== false && x !== true;
+  if (typeof Element !== "undefined") for (const proto of [Element.prototype, DocumentFragment.prototype]) for (const m of ["append", "prepend", "replaceChildren", "before", "after"]) {
+    const orig = proto[m]; if (typeof orig !== "function" || orig.__clGuard) continue;
+    const wrapped = function (...a) { return orig.apply(this, a.filter(keep)); }; wrapped.__clGuard = true; proto[m] = wrapped;
+  }
+
   // ---------- DOM helpers ----------
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => [...(root || document).querySelectorAll(sel)];
@@ -365,11 +374,16 @@
   };
 
   // ---------- backup (export and import) ----------
-  CL.exportText = () => JSON.stringify({ app: "CustomTeQ Cert Lab", format: 1, exported: new Date().toISOString(), state: CL.state });
+  // The backup carries the progress store plus any unfinished simulation and the last score report, so a restore on
+  // another device can resume a run. Backups made before these extras existed restore exactly as before.
+  const EXTRAS = ["cl.examRun", "cl.examLast"];
+  CL.exportText = () => { const extras = {}; for (const k of EXTRAS) { const v = ls.get(k, null); if (v != null) extras[k] = v; } return JSON.stringify({ app: "CustomTeQ Cert Lab", format: 1, exported: new Date().toISOString(), state: CL.state, extras }); };
   CL.importText = function (text) {
     let obj; try { obj = JSON.parse(text); } catch { throw new Error("That text is not a Cert Lab backup. It must be the full text you copied or downloaded."); }
     const st = obj && obj.state; if (!st || st.v !== 1 || typeof st.points !== "object") throw new Error("This file is not a Cert Lab backup, or it comes from a newer version.");
-    CL.state = Object.assign(blank(), st); CL.saveNow(); CL.emit("progress"); CL.emit("points");
+    CL.state = Object.assign(blank(), st); CL.saveNow();
+    if (obj.extras && typeof obj.extras === "object") for (const k of EXTRAS) { if (obj.extras[k] != null) ls.set(k, obj.extras[k]); else ls.del(k); }
+    CL.emit("progress"); CL.emit("points");
   };
   CL.resetAll = () => { CL.state = blank(); CL.saveNow(); CL.emit("progress"); CL.emit("points"); };
 })();

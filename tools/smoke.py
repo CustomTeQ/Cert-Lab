@@ -17,6 +17,25 @@ def launch(p):
     pg.on("console", lambda m: errs.append(m.type.upper() + " " + m.text) if m.type in ("error", "warning") else None)
     return b, pg, errs
 
+# Template artifacts: a value such as null or undefined that leaked into the page as text (bug 1 of the Nov 27 review).
+ARTIFACTS = """() => {
+  const out = []; const skip = (el) => el.closest('pre, code, kbd, samp, textarea, script, style, .term-out, .term');
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+  while ((n = w.nextNode())) {
+    const t = n.nodeValue; if (!t || !t.trim()) continue; const el = n.parentElement; if (!el || skip(el) || el.closest('[hidden]')) continue;
+    const tt = t.trim(); const where = el.tagName.toLowerCase() + (el.className ? '.' + String(el.className).split(' ')[0] : '');
+    if (/^(null|undefined|NaN|true|false|\\[object Object\\])$/.test(tt)) { out.push(where + ' shows "' + tt + '"'); continue; }
+    if (/\\bundefined\\b|\\[object Object\\]|\\bNaN\\b/.test(t)) { out.push(where + ': ' + tt.slice(0, 90)); continue; }
+    if (/(^|[^A-Za-z$.])null([^A-Za-z0-9]|$)/.test(t) && !/false and null/.test(t)) out.push(where + ': ' + tt.slice(0, 90));
+  }
+  for (const el of document.querySelectorAll('[aria-label], [title], [alt], [placeholder]')) for (const a of ['aria-label', 'title', 'alt', 'placeholder']) {
+    const v = el.getAttribute(a); if (v && /\\bundefined\\b|\\bnull\\b|\\bNaN\\b|\\[object Object\\]/.test(v)) out.push(a + '="' + v.slice(0, 70) + '"');
+  }
+  if (/\\bundefined\\b|\\bnull\\b/.test(document.title)) out.push('title: ' + document.title);
+  return out;
+}"""
+FAILS = []
+
 def routes(pg, errs, rts):
     pg.goto(BASE); pg.wait_for_timeout(500)
     for r in rts:
@@ -24,7 +43,24 @@ def routes(pg, errs, rts):
         pg.evaluate(f"location.hash = '#{r}'"); pg.wait_for_timeout(180)
         h1 = pg.evaluate("(document.querySelector('#view h1') || {}).textContent || ''")
         bad = pg.evaluate("document.querySelector('#view pre.code') && /Error|TypeError/.test(document.querySelector('#view').textContent.slice(0,400))")
-        print(f"{r:32} | {h1[:60]:60} | {'ERR ' + ' / '.join(errs[n0:])[:300] if len(errs) > n0 or bad else 'ok'}")
+        art = pg.evaluate(ARTIFACTS)
+        problem = ('ERR ' + ' / '.join(errs[n0:])[:300]) if len(errs) > n0 or bad else ('TEMPLATE ' + ' | '.join(art)[:300]) if art else ''
+        if problem: FAILS.append(f"{r}: {problem}")
+        print(f"{r:32} | {h1[:60]:60} | {problem or 'ok'}")
+
+# Friendly names must land on the right section (bug 4 of the Nov 27 review).
+ALIAS_CHECKS = [("flashcards", "review"), ("calendar", "december"), ("simulator", "exam"), ("exam-simulator", "exam"), ("dashboard", "home"),
+                ("Labs", "labs"), ("quiz", "practice"), ("badges", "progress"), ("career", "roadmap"), ("objectives", "coverage"),
+                ("study-planner", "planner"), ("console", "sandbox"), ("restore", "backup"), ("learning-paths", "paths"), ("netplus", "path-netplus"), ("ccna", "path-ccna")]
+
+def aliases(pg):
+    pg.goto(BASE); pg.wait_for_timeout(400)
+    for typed, want in ALIAS_CHECKS:
+        pg.evaluate(f"location.hash = '#{typed}'"); pg.wait_for_timeout(160)
+        got = pg.evaluate("location.hash.slice(1)"); h1 = pg.evaluate("(document.querySelector('#view h1') || {}).textContent || ''")
+        ok = got == want
+        if not ok: FAILS.append(f"alias #{typed}: landed on #{got}, expected #{want}")
+        print(f"alias #{typed:18} -> #{got:20} | {h1[:40]:40} | {'ok' if ok else 'WRONG'}")
 
 def term_run(pg, scope, dev, cmds):
     if dev:
@@ -53,6 +89,7 @@ with sync_playwright() as p:
             base += ["lab-" + x for x in pg.evaluate("CL.data.labs.map(l => l.id)")]
             rts = base
         routes(pg, errs, rts)
+        if len(sys.argv) <= 2 or sys.argv[2].startswith("--"): aliases(pg)
     elif mode == "lab":
         lab_id = sys.argv[2]; plan = json.load(open(sys.argv[3]))
         pg.goto(BASE + "#lab-" + lab_id); pg.wait_for_timeout(500)
@@ -70,3 +107,7 @@ with sync_playwright() as p:
         print("saved", outp)
     for e in errs[:40]: print("  ", e[:400])
     b.close()
+if mode == "routes":
+    print(f"routes: {len(FAILS)} problem(s)")
+    for f in FAILS[:40]: print("FAIL", f)
+    sys.exit(1 if FAILS else 0)

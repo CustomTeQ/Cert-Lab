@@ -33,7 +33,7 @@
       const certs = CL.visibleCerts().filter((c) => c.vendor === v && byId[c.id]);
       if (!certs.length) continue;
       view.append(h("section", { class: "card stack" }, CL.cardHead(v, "gray", "layers"), h("div", { class: "cov-list" }, ...certs.map((c) => { const cv = byId[c.id]; const s = cv.summary;
-        return h("a", { class: "cov-row", href: "#coverage-" + c.id }, h("div", { class: "cov-title" }, CL.vendorTile(c.vendor, "md"), h("div", { class: "stack", style: "gap:2px;min-width:0" }, h("strong", {}, c.name), h("span", { class: "small muted" }, `${cv.bp.exam} · ${s.objectives} objectives · ${s.bank} bank questions`)), icon("chevron", "row-chev")), measures(s, false)); }))));
+        return h("a", { class: "cov-row", href: "#coverage-" + c.id }, h("div", { class: "cov-title" }, CL.vendorTile(c.vendor, "md"), h("div", { class: "stack", style: "gap:2px;min-width:0" }, h("strong", {}, c.name), h("span", { class: "small muted" }, `${cv.bp.exam || c.code} · ${s.objectives} objectives · ${s.bank} bank questions`)), icon("chevron", "row-chev")), measures(s, false)); }))));
     }
   }, { section: "coverage" });
 
@@ -41,7 +41,7 @@
   CL.route(/^coverage-([a-z0-9-]+)$/, (view, m) => {
     const cv = CL.coverageFor(m[1]); if (!cv) { view.append(CL.head("No blueprint for that track", "", "coverage")); return; }
     const { cert, bp, rows, legacy, domains, summary: s, path } = cv;
-    view.append(CL.head(`${cert.name} coverage`, `${bp.exam}. Blueprint checked against the vendor source on ${CL.fmtDate(bp.checked, { year: "numeric", month: "long", day: "numeric" })}.`, "coverage"));
+    view.append(CL.head(`${cert.name} coverage`, `${bp.exam || cert.code}. Blueprint checked against the vendor source on ${CL.fmtDate(bp.checked, { year: "numeric", month: "long", day: "numeric" })}.`, "coverage"));
     view.append(h("div", { class: "row" }, h("a", { class: "btn", href: "#coverage" }, icon("back"), "All tracks"), h("a", { class: "btn", href: "#cert-" + cert.id }, "Track page"), path ? h("a", { class: "btn", href: "#path-" + path.id }, "Learning path") : null, h("a", { class: "btn", href: bp.source, target: "_blank", rel: "noopener" }, "Official objectives")));
     if (bp.weightNote) view.append(h("div", { class: "notice new" }, bp.weightNote));
     view.append(h("section", { class: "card stack" }, CL.cardHead("Summary", "teal", "target"), measures(s, true),
@@ -61,6 +61,11 @@
     if (bp.notes && bp.notes.length) view.append(h("section", { class: "card stack" }, CL.cardHead("Notes on the blueprint", "gray", "info"), h("ul", { class: "small" }, ...bp.notes.map((n) => h("li", {}, n)))));
   }, { section: "coverage" });
 
+  // The matrix lists the exact IDs that teach or test each objective, so a learner or a reviewer can check them.
+  function idLine(k, ids, action) {
+    if (!ids || !ids.length) return null;
+    return h("div", { class: "cov-line" }, h("span", { class: "k" }, k), h("span", { class: "v ids" }, ...ids.map((id) => h("code", {}, id)), action || null));
+  }
   function objRow(r, path) {
     const ls = r.lessonOk ? badge("ok", "Lesson") : r.lessonPartial ? badge("part", "Partial lesson") : badge("no", "No lesson");
     const hs = !r.handsOn ? badge("na", "Knowledge only") : r.practiceOk ? badge("ok", "Hands-on") : badge("no", "No hands-on");
@@ -69,10 +74,13 @@
     const body = h("div", { class: "cov-body" },
       list("Lessons", r.lessons.map((x) => lessonLink(x, path))), list("Partial", r.partial.map((x) => lessonLink(x, path))),
       list("Labs", r.allLabs.map(labLink)), list("Try it", r.allTries.map(tryLink)),
+      idLine("Questions", r.questions, r.questions.length ? h("button", { class: "btn sm", type: "button", onclick: () => CL.startPractice({ qids: r.questions, n: Math.min(20, r.questions.length), label: `Objective ${r.id}` }) }, "Practice these") : null),
+      idLine("Flashcards", r.cards, r.cards.length && path ? h("a", { class: "btn sm", href: "#review-" + path.id }, "Open the deck") : null),
       r.gap ? h("div", { class: "cov-line" }, h("span", { class: "k" }, "Gap"), h("span", { class: "v" }, r.gap)) : null,
       r.subs.length ? h("div", { class: "cov-subs" }, ...r.subs.map((sb) => h("div", { class: "cov-sub" },
         h("div", { class: "cov-sum" }, h("span", { class: "oid" }, sb.id), h("span", { class: "lbl" }, sb.label), h("span", { class: "badges" }, sb.lessonOk ? badge("ok", "Lesson") : sb.partial.length ? badge("part", "Partial") : badge("no", "No lesson"), sb.questions.length ? badge("na", `${sb.questions.length} ${sb.questions.length === 1 ? "question" : "questions"}`) : null)),
         list("Lessons", sb.lessons.map((x) => lessonLink(x, path))), list("Partial", sb.partial.map((x) => lessonLink(x, path))),
+        list("Labs", sb.labs.map(labLink)), list("Try it", sb.tries.map(tryLink)), idLine("Questions", sb.questions), idLine("Flashcards", sb.cards),
         sb.gap ? h("div", { class: "cov-line" }, h("span", { class: "k" }, "Gap"), h("span", { class: "v" }, sb.gap)) : null))) : null);
     return h("details", { class: "cov-obj" }, h("summary", { class: "cov-sum" }, h("span", { class: "oid" }, r.id), h("span", { class: "lbl" }, h("span", { class: "verb" }, r.verb), " ", r.label), h("span", { class: "badges" }, ls, hs, qs)), body);
   }

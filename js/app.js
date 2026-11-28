@@ -39,6 +39,7 @@
   CL.currentRoute = currentRoute;
   window.addEventListener("hashchange", () => { closeRail(); render(currentRoute()); });
   function render(route, animate) {
+    const alias = CL.resolveAlias(route); if (alias) { try { history.replaceState(null, "", "#" + alias); } catch { /* sandboxed frames may block history */ } route = alias; }
     const changed = route !== lastRoute; lastRoute = route;
     if (cleanup) { try { cleanup(); } catch (e) { console.warn(e); } cleanup = null; }
     const view = $("#view"); view.replaceChildren(); view.className = "view";

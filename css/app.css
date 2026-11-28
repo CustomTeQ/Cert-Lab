@@ -665,6 +665,7 @@ pre.code { margin: 0; background: var(--mono-bg); color: var(--mono-fg); padding
 .planner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
 @media (max-width: 760px) { .planner { grid-template-columns: minmax(0, 1fr); } }
 .big-figure { font-size: clamp(30px, 6vw, 44px); font-weight: 700; letter-spacing: -.6px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.big-figure > span { display: block; margin-top: 8px; font-size: var(--t-body); font-weight: 500; letter-spacing: 0; line-height: 1.4; color: var(--fg-muted); font-variant-numeric: normal; }
 
 /* Career pay rows */
 .pay-row { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr) 90px; gap: 12px; align-items: center; padding: 8px 0; font-size: var(--t-sub); }
@@ -771,6 +772,9 @@ pre.code { margin: 0; background: var(--mono-bg); color: var(--mono-fg); padding
 .cov-body { display: flex; flex-direction: column; gap: 6px; padding: 0 0 12px 0; font-size: var(--t-sub); }
 .cov-line { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 8px; }
 .cov-line .k { color: var(--fg-muted); font-size: var(--t-foot); padding-top: 1px; }
+.cov-line .v.ids { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+.cov-line .v.ids code { font-size: var(--t-cap); padding: 1px 6px; border-radius: 6px; background: var(--fill); color: var(--fg); }
+.cov-line .v.ids .btn { margin-left: 4px; }
 .cov-subs { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; padding-left: 12px; border-left: 2px solid var(--fill-2); }
 .cov-sub .cov-sum { padding: 6px 0; cursor: default; }
 .cov-sub .cov-line { padding-bottom: 4px; }
